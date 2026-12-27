@@ -139,10 +139,16 @@ export function checkFile(file, buf, { words = [], allow = [] } = {}) {
 }
 
 export function checkTree(root, lists) {
-  const files = execFileSync('git', ['-C', root, 'ls-files', '-z'], { encoding: 'utf8', maxBuffer: 1e8 }).split('\0').filter(Boolean)
+  const git = (...args) => execFileSync('git', ['-C', root, ...args], { encoding: 'utf8', maxBuffer: 1e8 })
+  // The project may sit in a folder of its repository: the files above it are read too, and the rules
+  // name a file by its place in the project.
+  const prefix = git('rev-parse', '--show-prefix').replace(/\n$/, '')
+  const files = git('ls-files', '-z', '--full-name', ':/').split('\0').filter(Boolean)
+  const top = git('rev-parse', '--show-toplevel').replace(/\n$/, '')
   const found = []
-  for (const f of files) {
-    const p = join(root, f)
+  for (const name of files) {
+    const p = join(top, name)
+    const f = name.startsWith(prefix) ? name.slice(prefix.length) : name
     if (!existsSync(p) && !lstatSync(p, { throwIfNoEntry: false })) continue
     const stat = lstatSync(p)
     if (stat.isDirectory()) continue
