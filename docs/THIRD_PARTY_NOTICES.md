@@ -6,7 +6,7 @@ Tinihero’s own code uses the licence in `LICENSE`. Third-party material retain
 
 - Model and service marks in `src/renderer/src/components/ui/brandMarkPaths.ts` and `brandMarkColors.ts` come from Lobe Icons. Connector marks in `src/renderer/src/features/connectors/marks.ts` come from Simple Icons. See also `src/renderer/src/assets/file-types/SOURCE.md` and `src/renderer/src/components/ui/step-rail/`.
 - `src/renderer/src/lib/shimmer.ts` adapts timing from the Codex CLI.
-- `skills/SOURCES.md` records the pinned commits and local changes. The Taste examples credit individual marks in `skills/taste/assets/ui/icons/icons-credits.json`. The external photo links in the skill do not grant rights to the linked photographs.
+- `src/skills/SOURCES.md` records the pinned commits and local changes. The Taste examples credit individual marks in `src/skills/taste/assets/ui/icons/icons-credits.json`. The external photo links in the skill do not grant rights to the linked photographs.
 - `scripts/dictation/build-win.mjs` pins the Windows speech and text helpers’ source archives. Both use ggml from their respective source trees. The miniaudio header and the repository licence have different copyright years, so both are included.
 
 ## Pi and npm dependencies

@@ -1,12 +1,12 @@
 /**
  * Turns the logo SVGs (scripts/logo/tinihero-logo.mjs writes them) into every raster
  * the app needs, HIDDEN (offscreen Electron, no dock icon, no window on screen):
- *   build/icon.png       1024 px, light (Dock icon while Helm runs light, electron-builder fallback)
- *   build/icon-dark.png  1024 px, dark  (Dock icon while Helm runs dark)
- *   build/icon.icns      macOS, all 10 slots of an iconset (iconutil); the fallback for macOS < 26
- *   build/icon.ico       Windows, 16 24 32 48 64 128 256 (light only: Windows taskbar icons don't switch)
+ *   config/build/icon.png       1024 px, light (Dock icon while Helm runs light, electron-builder fallback)
+ *   config/build/icon-dark.png  1024 px, dark  (Dock icon while Helm runs dark)
+ *   config/build/icon.icns      macOS, all 10 slots of an iconset (iconutil); the fallback for macOS < 26
+ *   config/build/icon.ico       Windows, 16 24 32 48 64 128 256 (light only: Windows taskbar icons don't switch)
  *   src/main/chrome/extension/icon-{16,48,128}.png   Tinihero for Chrome (light)
- *   build/mac/Assets.car build/Helm.icon compiled by `xcrun actool`: light, dark and tinted
+ *   config/build/mac/Assets.car config/build/Helm.icon compiled by `xcrun actool`: light, dark and tinted
  *                        looks, so the CLOSED app follows the Mac's appearance (macOS 26+)
  * Each size is drawn straight from the vector at that size (no downscaling a big
  * PNG): real 16 px uses icon-16.svg, 24-48 px use icon-32.svg, 64+ use icon.svg.
@@ -19,7 +19,7 @@ const { join } = require('node:path')
 const { tmpdir } = require('node:os')
 
 const root = join(__dirname, '..')
-const build = join(root, 'build')
+const build = join(root, 'config', 'build')
 const art = (px, x = '') => (px <= 16 ? `icon${x}-16.svg` : px <= 48 ? `icon${x}-32.svg` : `icon${x}.svg`)
 
 app.dock?.hide()
@@ -70,7 +70,7 @@ app.whenReady().then(async () => {
     offset += png[px].length
   })
   writeFileSync(join(build, 'icon.ico'), Buffer.concat([head, ...ico.map((px) => png[px])]))
-  process.stdout.write(`icon: build/icon.png + icon-dark.png 1024, build/icon.icns (10 slots), build/icon.ico (${ico.join(' ')})\n`)
+  process.stdout.write(`icon: config/build/icon.png + icon-dark.png 1024, config/build/icon.icns (10 slots), config/build/icon.ico (${ico.join(' ')})\n`)
 
   // macOS 26+: compile the Icon Composer document into an asset catalog. Needs Xcode 26+
   // (actool); without it the old Assets.car stays and packaging still works.
@@ -84,9 +84,9 @@ app.whenReady().then(async () => {
         '--output-partial-info-plist', join(tmp, 'partial.plist'), '--output-format', 'human-readable-text'], { stdio: 'pipe' })
       mkdirSync(out, { recursive: true })
       writeFileSync(join(out, 'Assets.car'), readFileSync(join(tmp, 'Assets.car')))
-      process.stdout.write('icon: build/mac/Assets.car (Helm.icon: light, dark, tinted)\n')
+      process.stdout.write('icon: config/build/mac/Assets.car (Helm.icon: light, dark, tinted)\n')
     } catch (err) {
-      process.stderr.write(`icon: actool could not compile build/Helm.icon (needs Xcode 26+), Assets.car left as it was: ${err.message}\n`)
+      process.stderr.write(`icon: actool could not compile config/build/Helm.icon (needs Xcode 26+), Assets.car left as it was: ${err.message}\n`)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }

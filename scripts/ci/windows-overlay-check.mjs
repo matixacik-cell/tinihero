@@ -28,7 +28,7 @@ if (!rehearse && (process.platform !== 'win32' || process.env.GITHUB_ACTIONS !==
 const here = dirname(fileURLToPath(import.meta.url))
 const root = resolve(here, '..', '..')
 const arg = (k) => process.argv.find((a) => a.startsWith(`--${k}=`))?.slice(k.length + 3)
-const tools = resolve(arg('tools') ?? join(root, 'native/helm-tools/target/release/helm-tools.exe'))
+const tools = resolve(arg('tools') ?? join(root, 'src/native/helm-tools/target/release/helm-tools.exe'))
 const scratch = mkdtempSync(join(tmpdir(), 'helm-overlay-'))
 const out = resolve(arg('out') ?? scratch)
 mkdirSync(out, { recursive: true })

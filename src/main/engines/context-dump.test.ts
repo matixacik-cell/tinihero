@@ -24,7 +24,7 @@ describe.runIf(!!dir)('context dump for scripts/measure-context.mjs', () => {
     const out = dir!
     mkdirSync(out, { recursive: true })
     const bin = (s: string) => join(process.cwd(), 'src', 'main', s, 'bin')
-    const skills = starterSkillsAccess(join(process.cwd(), 'skills'), [])
+    const skills = starterSkillsAccess(join(process.cwd(), 'src', 'skills'), [])
     const plain: PromptSwitches = { browser: {}, computer: true, subagents: true, sites: true, automation: true, checklist: true, skillsNote: skills?.note, mac: true }
     const computer = claudeComputer({ binDir: bin('computer') } as Parameters<typeof claudeComputer>[0], 'measure')
     const claudePrompt = buildStarterContext(undefined, claudePromptParts(plain).map((p) => p.text), STARTER_NOTE)

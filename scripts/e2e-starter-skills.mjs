@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Hidden end-to-end test of Helm's built-in skills (skills/, src/shared/starter-skills.ts) on the PACKAGED app, copied to
+ * Hidden end-to-end test of Helm's built-in skills (src/skills/, src/shared/starter-skills.ts) on the PACKAGED app, copied to
  * a path with spaces. Free: Pi on scripts/lib/fake-openai.mjs and the REAL Claude program (temp HOME, made-up key) on
  * scripts/lib/fake-anthropic.mjs. No login, no model, no usage.
  *
@@ -41,7 +41,7 @@ mkdirSync(home, { recursive: true })
 
 // The packaged app, on a real path with spaces (a clone on APFS: no extra disk).
 let exe
-let packedSkills = join(root, 'skills')
+let packedSkills = join(root, 'src', 'skills')
 if (!dev) {
   const built = join(root, 'dist', 'mac-arm64', 'Helm.app')
   if (!existsSync(join(built, 'Contents', 'MacOS', 'Helm'))) {
@@ -122,7 +122,7 @@ function filesUnder(dir) {
 }
 /** A plain line from the skill's body: it must come back through the AI's read tool. */
 const markerOf = (name) => {
-  const text = readFileSync(join(root, 'skills', name, 'SKILL.md'), 'utf8')
+  const text = readFileSync(join(root, 'src', 'skills', name, 'SKILL.md'), 'utf8')
   const body = text.slice(text.indexOf('---', 3) + 3)
   for (const l of body.split('\n')) {
     const plain = /^[A-Za-z ,.']{30,}/.exec(l.trim())
@@ -219,13 +219,13 @@ const noteOf = (s) => {
 let failed
 try {
   // ------------------------------------------------------------ f: the files ship
-  const want = filesUnder(join(root, 'skills'))
+  const want = filesUnder(join(root, 'src', 'skills'))
   const have = filesUnder(packedSkills)
   record('[f] every file of skills/ is in the app, none missing or extra', want.length === have.length && want.every((f, i) => f === have[i]), `${want.length} in the repo, ${have.length} packed`)
   record('[f] all ten, their licences, the source note', ['taste/SKILL.md', 'taste/LICENSE', 'taste/scripts/gate.mjs', 'design/SKILL.md', 'design/LICENSE.txt', 'ui-ux/SKILL.md', 'ui-ux/LICENSE', 'ui-ux/scripts/search.py', 'writing/SKILL.md', 'grill-me/SKILL.md', 'grill-me/LICENSE', 'grill-me/agents/openai.yaml', 'diagnosing-bugs/SKILL.md', 'diagnosing-bugs/LICENSE', 'pdf/SKILL.md', 'pdf/LICENSE.txt', 'pdf/scripts/check_fillable_fields.py', 'word/SKILL.md', 'word/LICENSE.txt', 'word/scripts/office/validate.py', 'excel/SKILL.md', 'excel/LICENSE.txt', 'excel/scripts/recalc.py', 'powerpoint/SKILL.md', 'powerpoint/LICENSE.txt', 'powerpoint/scripts/thumbnail.py', 'SOURCES.md'].every((f) => have.includes(f)))
   record('[f] the app lives on a path with spaces', dev || skillFile('taste').includes(' '), skillFile('taste'))
   record('[f] nothing went into the asar', dev || !existsSync(join(packedSkills, '..', 'app.asar.unpacked', 'skills')))
-  record('[f] the taste scripts are real files with the same bytes', readFileSync(join(packedSkills, 'taste', 'scripts', 'start.mjs')).equals(readFileSync(join(root, 'skills', 'taste', 'scripts', 'start.mjs'))))
+  record('[f] the taste scripts are real files with the same bytes', readFileSync(join(packedSkills, 'taste', 'scripts', 'start.mjs')).equals(readFileSync(join(root, 'src', 'skills', 'taste', 'scripts', 'start.mjs'))))
 
   await page.evaluate(() => window.helm.onboarding.finish({ name: 'Tester', about: '' }))
   await page.reload()
@@ -484,7 +484,7 @@ try {
   console.log(`COST installed Mac: ${size(shipped('/Applications/Helm.app/Contents/Resources/skills'))}`)
   console.log(`COST installed Windows: ${size(shipped('C:\\Users\\Someone Name\\AppData\\Local\\Programs\\Helm\\resources\\skills'))}`)
   console.log(`COST system prompt on vs off: Claude +${(onClaude ?? '').length - (offClaude ?? '').length} chars, Pi +${(onPi ?? '').length - offPi.length} chars`)
-  console.log(`SIZE skills folder: ${(want.reduce((a, f) => a + statSync(join(root, 'skills', f)).size, 0) / 1024 / 1024).toFixed(1)} MB in ${want.length} files`)
+  console.log(`SIZE skills folder: ${(want.reduce((a, f) => a + statSync(join(root, 'src', 'skills', f)).size, 0) / 1024 / 1024).toFixed(1)} MB in ${want.length} files`)
 } catch (err) {
   failed = err
   console.error(`FAILED: ${err instanceof Error ? err.stack : err}`)

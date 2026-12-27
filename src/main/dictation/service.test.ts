@@ -116,7 +116,7 @@ describe('dictation service', () => {
       expect(calls.find((c) => c.cmd === 'start')?.args.model).toBeUndefined()
     })
     it('finds the packaged helper, and keeps the variables a Windows program needs', () => {
-      const cmd = (packaged: boolean) => dictationCommand({ env: { SystemRoot: 'C:\\Windows', TEMP: 't', SECRET_THING: 'x' }, packaged, resourcesPath: join(process.cwd(), 'build'), appPath: process.cwd(), nodeRunner: 'n', platform: 'win32' })
+      const cmd = (packaged: boolean) => dictationCommand({ env: { SystemRoot: 'C:\\Windows', TEMP: 't', SECRET_THING: 'x' }, packaged, resourcesPath: join(process.cwd(), 'config', 'build'), appPath: process.cwd(), nodeRunner: 'n', platform: 'win32' })
       expect(cmd(false)?.command).toMatch(/dictation-win[\\/]helm-dictation\.exe$/)
       expect(cmd(false)?.env.SystemRoot).toBe('C:\\Windows')
       expect(cmd(false)?.env.SECRET_THING).toBeUndefined()

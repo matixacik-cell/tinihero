@@ -7,7 +7,7 @@ import { ShotCache, type ShotImage } from './browser/shot-cache'
 import { helmToolsName, linkNativeTools, withNativeTools } from './native-tools'
 import { findGitBash } from './platform'
 
-const binary = join(process.cwd(), 'native', 'helm-tools', 'target', 'release', helmToolsName())
+const binary = join(process.cwd(), 'src', 'native', 'helm-tools', 'target', 'release', helmToolsName())
 
 describe('the native tools on PATH', () => {
   let dir: string

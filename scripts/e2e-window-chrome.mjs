@@ -69,7 +69,7 @@ const record = (step, name, pass, detail = '') => {
 }
 
 // The helper from e2e:pointer: real mouse events aimed at one process, the system pointer never involved.
-const HELPER = join(root, 'build/computer/Tinihero Computer.app/Contents/MacOS/tinihero-computer')
+const HELPER = join(root, 'config/build/computer/Tinihero Computer.app/Contents/MacOS/tinihero-computer')
 const helper = spawn(HELPER, [], {
   env: { PATH: '/usr/bin:/bin', HOME: env.HOME, CFFIXED_USER_HOME: env.HOME, HELM_COMPUTER_NO_DISCLAIM: '1', HELM_COMPUTER_NO_ACTIVATE: '1', HELM_COMPUTER_NO_WARP: '1' },
   stdio: ['pipe', 'pipe', 'ignore']

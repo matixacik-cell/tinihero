@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process'
 import { join } from 'node:path'
 
-const exe = join(__dirname, '../../../build/computer/Tinihero Computer.app/Contents/MacOS/tinihero-computer')
+const exe = join(__dirname, '../../../config/build/computer/Tinihero Computer.app/Contents/MacOS/tinihero-computer')
 export function probe(input: object) {
   return JSON.parse(execFileSync(exe, ['--probe-fixture'], { input: JSON.stringify(input), encoding: 'utf8', env: { PATH: '/usr/bin:/bin' }, timeout: 5000 }))
 }

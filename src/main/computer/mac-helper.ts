@@ -67,7 +67,7 @@ export async function installMacHelper(sourceDir: string, dataDir: string, tools
 
 const OLD_BUNDLE = 'Helm Computer.app'
 const OLD_ID = 'com.matixacik.helm.computer'
-/** Every signature the old copy ever had (git log build/computer/cdhash.txt). Anything else is left alone. */
+/** Every signature the old copy ever had (git log --follow config/build/computer/cdhash.txt). Anything else is left alone. */
 const OLD_CDHASHES = new Set([
   '84e0c29b9c0cc04565f4aa4124c0e66bc72e47d4', 'a55893fd5c04b840f36ce6668ba8d8ec2d4ee4e6', '52691daa5b4a08d28f359e189e54decf069458d0',
   'deea5be01f4fad1d0e45a84c4efdf64edec62daa', 'ef3cd54f02cde7106b51de67e71aaacb3d27fbeb', '38e2ff3dbe5432d7606a45a0c1f0bbdaf263031a',

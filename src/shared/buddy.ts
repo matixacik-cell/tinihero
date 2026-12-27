@@ -1,4 +1,4 @@
-/** A buddy pack: a folder (`buddy/` in Helm's user data, or Helm's own `build/hero/`) with pack.json and one SVG drawing per pose. */
+/** A buddy pack: a folder (`buddy/` in Helm's user data, or Helm's own `config/build/hero/`) with pack.json and one SVG drawing per pose. */
 export const BUDDY_ROLES = ['surface', 'inner', 'shadow', 'line', 'light', 'glow'] as const
 export type BuddyRole = (typeof BUDDY_ROLES)[number]
 

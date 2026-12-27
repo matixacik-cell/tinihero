@@ -76,15 +76,16 @@ it('the guard sees the old name in strings, templates and tags', () => {
 })
 
 it('no text of the app or of the AI’s tools says Dot', () => {
-  const all = files('src', /\.(tsx?|mjs)$/).filter((f) => f !== 'src/shared/edition.ts').flatMap((f) => texts(f))
+  // Bundled third-party skills are separate from the app and its tools.
+  const all = files('src', /\.(tsx?|mjs)$/).filter((f) => !f.startsWith('src/skills/') && f !== 'src/shared/edition.ts').flatMap((f) => texts(f))
   expect(all.length).toBeGreaterThan(5000)
   expect(old(all)).toEqual([])
 }, 60_000)
 
 it('nor do What’s new and the fast tools’ help', () => {
-  const news = ALLOWED_NEWS.reduce((s, a) => s.replaceAll(a, ''), read('CHANGELOG.md'))
+  const news = ALLOWED_NEWS.reduce((s, a) => s.replaceAll(a, ''), read('docs/CHANGELOG.md'))
   expect(news.split('\n').filter((l) => WORD.test(l))).toEqual([])
-  const help = /const HELP[^]*?"#;/.exec(read('native/helm-tools/src/browser.rs'))![0]
+  const help = /const HELP[^]*?"#;/.exec(read('src/native/helm-tools/src/browser.rs'))![0]
   expect(help).toContain('Hero')
   expect(help.split('\n').filter((l) => WORD.test(l))).toEqual([])
 })
@@ -94,7 +95,7 @@ it('a Hero is only ever a helper: the mascot is the buddy', () => {
   expect('You see Tinihero’s hero on the home page').toMatch(mascot)
   const buddy = read('src/renderer/src/components/BuddyPicture.tsx')
   expect(buddy).toContain('Tinihero’s buddy')
-  for (const text of [buddy, read('CHANGELOG.md')]) expect(text.split('\n').filter((l) => mascot.test(l))).toEqual([])
+  for (const text of [buddy, read('docs/CHANGELOG.md')]) expect(text.split('\n').filter((l) => mascot.test(l))).toEqual([])
 })
 
 it('says the same words in the app and in the tools that import nothing', async () => {

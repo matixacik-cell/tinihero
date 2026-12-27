@@ -9,7 +9,7 @@ import { REFUSE_INPUT } from './rules'
 import { ShellGuardServer } from './server'
 import { guardHookCommand } from '../engines/claude/launch'
 
-const exe = process.env.GUARD_PARITY_BIN ?? join(process.cwd(), 'native', 'helm-tools', 'target', 'release', process.platform === 'win32' ? 'helm-tools.exe' : 'helm-tools')
+const exe = process.env.GUARD_PARITY_BIN ?? join(process.cwd(), 'src', 'native', 'helm-tools', 'target', 'release', process.platform === 'win32' ? 'helm-tools.exe' : 'helm-tools')
 const dir = realpathSync(mkdtempSync(join(tmpdir(), 'helm-hook-')))
 afterAll(() => rmSync(dir, { recursive: true, force: true }))
 

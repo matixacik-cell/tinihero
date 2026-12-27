@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Stages a SMALL copy of Pi (the DeepSeek / API-key brain engine) into build/pi/
+ * Stages a SMALL copy of Pi (the DeepSeek / API-key brain engine) into config/build/pi/
  * so the installers can ship it (electron-builder extraResources -> resources/pi).
  *
  * Pi's npm package is ~430 MB with all its build tools; at run time it only needs
@@ -10,7 +10,7 @@
  * Helm runs it with its own Electron binary as Node (ELECTRON_RUN_AS_NODE=1), so
  * friends need neither Node nor Pi installed.
  *
- *   node scripts/stage-pi.mjs [--out build/pi] [--check]
+ *   node scripts/stage-pi.mjs [--out config/build/pi] [--check]
  */
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url'
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const args = process.argv.slice(2)
 const outArg = args.indexOf('--out')
-const out = resolve(root, outArg >= 0 ? args[outArg + 1] : 'build/pi')
+const out = resolve(root, outArg >= 0 ? args[outArg + 1] : 'config/build/pi')
 const pkgDir = join(root, 'node_modules', '@earendil-works', 'pi-coding-agent')
 if (!existsSync(join(pkgDir, 'dist', 'bundle', 'cli.js'))) {
   console.error('stage-pi: Pi is not installed in node_modules (run npm install).')

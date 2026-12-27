@@ -1,4 +1,4 @@
-/** Comparing the guard's TypeScript rules with the Rust port (native/helm-tools/src/guard.rs). Tests only. */
+/** Comparing the guard's TypeScript rules with the Rust port (src/native/helm-tools/src/guard.rs). Tests only. */
 import type { ShellContext, ShellVerdict } from './rules'
 
 /** A copy of the context that remembers what the rules asked, and the request that replays those answers in Rust. */

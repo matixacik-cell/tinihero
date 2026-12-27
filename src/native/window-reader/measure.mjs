@@ -7,10 +7,10 @@ import { fileURLToPath } from 'node:url'
 
 const local = path => fileURLToPath(new URL(path, import.meta.url))
 const scratch = mkdtempSync(join(tmpdir(), 'reader-check-'))
-const tool = local('../../.cache/window-reader/helm-read-window')
+const tool = local('../../../.cache/window-reader/helm-read-window')
 try {
   const fixtures = join(scratch, 'fixtures')
-  execFileSync('xcrun', ['swiftc', '-module-cache-path', local('../../.cache/window-reader/modules'), local('fixtures.swift'), '-o', fixtures])
+  execFileSync('xcrun', ['swiftc', '-module-cache-path', local('../../../.cache/window-reader/modules'), local('fixtures.swift'), '-o', fixtures])
   execFileSync(fixtures, [scratch])
   for (const mode of ['fast', 'accurate']) {
     const child = spawn(tool, ['--' + mode], { stdio: ['pipe', 'pipe', 'ignore'] })

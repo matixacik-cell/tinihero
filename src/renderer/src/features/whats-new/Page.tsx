@@ -1,9 +1,9 @@
 /**
- * What's new (gear menu): Helm's CHANGELOG.md, newest first, as a quiet
+ * What's new (gear menu): Helm's docs/CHANGELOG.md, newest first, as a quiet
  * timeline: the date on the left, the release's title and its plain-English
  * bullets on the right.
  */
-import changelog from '../../../../../CHANGELOG.md?raw'
+import changelog from '../../../../../docs/CHANGELOG.md?raw'
 import { FeatureShell } from '../FeatureShell'
 import { FEATURE_INFO } from '../nav'
 import { parseChangelog } from './changelog'

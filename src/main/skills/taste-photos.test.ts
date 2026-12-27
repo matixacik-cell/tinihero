@@ -9,7 +9,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
-const script = resolve(__dirname, '../../../skills/taste/scripts/photos.mjs')
+const script = resolve(__dirname, '../../skills/taste/scripts/photos.mjs')
 const ID = 'm61713103' // a library frame fetched from Commons, no files on disk
 
 describe.skipIf(process.platform === 'win32')('photos.mjs with an ffmpeg that never ends', () => {

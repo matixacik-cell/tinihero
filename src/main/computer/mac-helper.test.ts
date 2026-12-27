@@ -103,7 +103,7 @@ it('never deletes an app that is not provably the old helper', async () => {
 it.runIf(process.platform === 'darwin' && process.env.HELM_HELPER_PREFLIGHT === '1')('preflights the verified standalone helper', async () => {
   const { HelperProcess } = await import('./helper')
   const start = Date.now()
-  const macHelper = await installMacHelper(join(__dirname, '../../../build/computer'), data)
+  const macHelper = await installMacHelper(join(__dirname, '../../../config/build/computer'), data)
   const helper = new HelperProcess(() => helperCommand({ macHelper, env: { HOME: root, PATH: '/usr/bin:/bin' }, nodeRunner: '' }))
   try {
     const { bundleId, responsible, version, accessibility, screenRecording } = await helper.call('perms')

@@ -21,7 +21,7 @@ import { CLAUDE_DEFERRED_SERVERS, buildClaudeArgs } from './claude/launch'
 import { CLAUDE_CHECKLIST_SERVER } from '../plan'
 import { checklistTool } from '../plan/bin/checklist.mjs'
 
-const skills = starterSkillsAccess(join(process.cwd(), 'skills'), [])
+const skills = starterSkillsAccess(join(process.cwd(), 'src', 'skills'), [])
 const plain: PromptSwitches = { browser: {}, computer: true, subagents: true, sites: true, automation: true, checklist: true, skillsNote: skills?.note, mac: true }
 
 const brains: Record<string, PromptPart[]> = {

@@ -10,7 +10,7 @@ import { vi } from 'vitest'
 import type { ShellContext, ShellVerdict } from './rules'
 import { replayRequest, sameVerdict } from './parity'
 
-const exe = process.env.GUARD_PARITY_BIN ?? join(process.cwd(), 'native', 'helm-tools', 'target', 'release', process.platform === 'win32' ? 'helm-tools.exe' : 'helm-tools')
+const exe = process.env.GUARD_PARITY_BIN ?? join(process.cwd(), 'src', 'native', 'helm-tools', 'target', 'release', process.platform === 'win32' ? 'helm-tools.exe' : 'helm-tools')
 
 vi.mock('./rules', async (original) => {
   const real = await original<typeof import('./rules')>()

@@ -34,7 +34,7 @@ guardRun(env, { scratch })
 // Pictures are pasted from a clipboard of this run's own, never the user's.
 env.HELM_COMPUTER_PASTEBOARD = `helm-e2e-${process.pid}`
 env.CFFIXED_USER_HOME = env.HOME
-const HELPER = process.argv.find((a) => a.startsWith('--helper='))?.slice(9) || join(root, 'build/computer/Tinihero Computer.app/Contents/MacOS/tinihero-computer')
+const HELPER = process.argv.find((a) => a.startsWith('--helper='))?.slice(9) || join(root, 'config/build/computer/Tinihero Computer.app/Contents/MacOS/tinihero-computer')
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
 /** The front app's pid, from the system (never from the helper under test). 0 = it would not say. */

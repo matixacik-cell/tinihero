@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Builds the native helper behind the `computer` tool: Tinihero Computer.app into build/computer/ with swiftc per arch
+ * Builds the native helper behind the `computer` tool: Tinihero Computer.app into config/build/computer/ with swiftc per arch
  * (arm64 + x86_64, macOS 13+), lipo, a tiny bundle (own bundle id, LSUIElement), ad-hoc signed. The result is COMMITTED: macOS ties
  * Accessibility / Screen Recording to the helper's code signature, so it must only
  * change when its sources change (then the permissions are asked once more).

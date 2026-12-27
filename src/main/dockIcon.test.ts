@@ -6,9 +6,9 @@ import { dockIconPath } from './dockIcon'
 const root = join(__dirname, '..', '..')
 
 describe('dockIconPath', () => {
-  it('dev: the build/ PNGs', () => {
-    expect(dockIconPath({ dark: true, packaged: false, resourcesPath: '/r', appPath: '/a' })).toBe('/a/build/icon-dark.png')
-    expect(dockIconPath({ dark: false, packaged: false, resourcesPath: '/r', appPath: '/a' })).toBe('/a/build/icon.png')
+  it('dev: the config/build/ PNGs', () => {
+    expect(dockIconPath({ dark: true, packaged: false, resourcesPath: '/r', appPath: '/a' })).toBe('/a/config/build/icon-dark.png')
+    expect(dockIconPath({ dark: false, packaged: false, resourcesPath: '/r', appPath: '/a' })).toBe('/a/config/build/icon.png')
   })
   it('packaged: Resources/dock, as config/electron-builder.yml copies them', () => {
     expect(dockIconPath({ dark: true, packaged: true, resourcesPath: '/r', appPath: '/a' })).toBe('/r/dock/icon-dark.png')
@@ -20,7 +20,7 @@ describe('dockIconPath', () => {
   })
   it('the generated icon files exist', () => {
     for (const f of ['icon.png', 'icon-dark.png', 'icon.icns', 'icon.ico', 'mac/Assets.car', 'Helm.icon/icon.json']) {
-      expect(existsSync(join(root, 'build', f)), f).toBe(true)
+      expect(existsSync(join(root, 'config', 'build', f)), f).toBe(true)
     }
   })
 })

@@ -416,7 +416,7 @@ export interface SkillInfo {
   source?: string
   /** That plugin's marketplace ("agricidaniel-claude-seo"). */
   marketplace?: string
-  /** One of Helm's own built-in skills (`skills/`, @shared/starter-skills). */
+  /** One of Helm's own built-in skills (`src/skills/`, @shared/starter-skills). */
   helm?: true
   /** Installed from the skill market (`~/Helm/Skills/<name>`, @shared/skill-market). */
   market?: true

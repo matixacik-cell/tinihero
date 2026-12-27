@@ -64,11 +64,11 @@ const ALLOW = [
   { file: /^src\/.*\.test\.tsx?$/, rule: 'private address', why: 'tests of how private address ranges are handled' },
   { file: /^src\/main\/.*tailscale\.ts$/, rule: 'private address', why: 'names the address range itself' },
   { file: /^src\/main\/favicons\.test\.ts$/, rule: 'private host', text: /^box\.tail1234\.ts\.net$/, why: 'a made-up host in a test of private hosts' },
-  { file: /^skills\/ui-ux\/data\//, rule: 'home folder', text: /Users\\data$/, why: 'an upstream example path' },
+  { file: /^src\/skills\/ui-ux\/data\//, rule: 'home folder', text: /Users\\data$/, why: 'an upstream example path' },
   { file: /^src\/renderer\/src\/lib\/dot-messages\.test\.ts$/, rule: 'home folder', text: /^\/home\/helm$/, why: 'the service account of a server without a screen' },
   { file: /^package-lock\.json$/, rule: 'email', why: 'contact addresses package authors publish themselves' },
   { file: /^src\/main\/together\/github-publish\.ts$/, rule: 'email', text: /^helm@users\.noreply\.github\.com$/, why: 'the address that stands for no one' },
-  { file: /^skills\//, rule: 'email', text: /@(?:company\.com|northwind\.co)$/, why: 'placeholder addresses in upstream skills' }
+  { file: /^src\/skills\//, rule: 'email', text: /@(?:company\.com|northwind\.co)$/, why: 'placeholder addresses in upstream skills' }
 ]
 
 /** Keys of the tests: they say so, repeat themselves or count up. A real key does none of these. */

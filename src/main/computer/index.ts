@@ -194,7 +194,7 @@ export async function startComputer(o: StartComputerOptions): Promise<HelmComput
   const platform = o.testWindows ? 'win32' : process.platform
   let macHelper: string | undefined
   if (platform === 'darwin' && !forced) {
-    const source = o.packaged ? o.resourcesPath : join(o.appPath, 'build', 'computer')
+    const source = o.packaged ? o.resourcesPath : join(o.appPath, 'config', 'build', 'computer')
     macHelper = await installMacHelper(source, o.dataDir).catch(() => {
       console.warn('Tinihero Computer could not be copied or verified.')
       return undefined

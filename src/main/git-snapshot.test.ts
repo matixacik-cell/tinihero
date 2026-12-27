@@ -1,7 +1,7 @@
 /**
  * The native save-point photo (helm-tools git-snapshot) must give the very tree `git add -A` + write-tree
  * gives on the same kept index, in every shape of folder a chat can have. Needs the built helm-tools
- * (HELM_TOOLS_BIN or native/helm-tools/target/release); skipped without it.
+ * (HELM_TOOLS_BIN or src/native/helm-tools/target/release); skipped without it.
  */
 import { execFileSync } from 'node:child_process'
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, utimesSync, writeFileSync } from 'node:fs'
@@ -14,7 +14,7 @@ process.env.GIT_CONFIG_COUNT = '1'
 process.env.GIT_CONFIG_KEY_0 = 'core.autocrlf'
 process.env.GIT_CONFIG_VALUE_0 = 'false'
 
-const exe = process.env.HELM_TOOLS_BIN ?? join(__dirname, '..', '..', 'native', 'helm-tools', 'target', 'release', process.platform === 'win32' ? 'helm-tools.exe' : 'helm-tools')
+const exe = process.env.HELM_TOOLS_BIN ?? join(__dirname, '..', '..', 'src', 'native', 'helm-tools', 'target', 'release', process.platform === 'win32' ? 'helm-tools.exe' : 'helm-tools')
 const have = existsSync(exe)
 if (have) process.env.HELM_TOOLS_BIN = exe
 

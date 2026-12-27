@@ -11,9 +11,9 @@ export const NATIVE_DIR = ['src', 'main', 'computer', 'native']
  */
 export const HELPERS = {
   helm: {
-    dir: ['build', 'computer'],
+    dir: ['config', 'build', 'computer'],
     plist: ['scripts', 'computer', 'Info.plist'],
-    icon: ['build', 'helpers', 'tinihero.icns'],
+    icon: ['config', 'build', 'helpers', 'tinihero.icns'],
     id: 'com.matixacik.helm.tinihero.computer',
     app: 'Tinihero Computer.app',
     exe: 'tinihero-computer'
@@ -21,7 +21,7 @@ export const HELPERS = {
 }
 export const MIN_MACOS = '13.0'
 export const ARCHS = ['arm64', 'x86_64']
-/** Pinned compiler flags (the toolchain version is recorded in build/computer/toolchain.txt). */
+/** Pinned compiler flags (the toolchain version is recorded in config/build/computer/toolchain.txt). */
 export const SWIFT_FLAGS = ['-O', '-swift-version', '5', '-module-name', 'HelmComputer', '-Xlinker', '-dead_strip']
 
 export function swiftSources(root) {

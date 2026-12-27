@@ -60,7 +60,7 @@ const readOrNone = (dir: string) => read(dir).catch((e) => {
 
 /** The built-in pack shows the app icon when the profile has no drawing or picture. */
 export function heroFolder(o: { packaged: boolean; resourcesPath: string; appPath: string }): string {
-  return o.packaged ? join(o.resourcesPath, 'hero') : join(o.appPath, 'build', 'hero')
+  return o.packaged ? join(o.resourcesPath, 'hero') : join(o.appPath, 'config', 'build', 'hero')
 }
 
 /** The pack in this profile and the built-in hero, read once per start. */

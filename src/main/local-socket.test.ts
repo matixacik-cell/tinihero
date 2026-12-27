@@ -11,7 +11,7 @@ import { callBrowser } from './browser/bin/lib.mjs'
 import { socketFetch } from './browser/bin/local-http.mjs'
 import { callKnowledge } from './knowledge/bin/lib.mjs'
 
-const exe = join(process.cwd(), 'native', 'helm-tools', 'target', 'release', process.platform === 'win32' ? 'helm-tools.exe' : 'helm-tools')
+const exe = join(process.cwd(), 'src', 'native', 'helm-tools', 'target', 'release', process.platform === 'win32' ? 'helm-tools.exe' : 'helm-tools')
 
 let server: Server | undefined
 let door: LocalSocket | null = null

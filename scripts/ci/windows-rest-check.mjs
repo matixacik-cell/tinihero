@@ -325,7 +325,7 @@ export async function restChecks({ openHelm, check, must, until, want, root, exe
       await page().locator('[data-rail-item="home"]').click()
       await page().locator('[data-home-card]').waitFor()
     }
-    const env = { HELM_FAKE_ENGINE: '1', HELM_TEST_FILES: join(root, 'build', 'icon.png') }
+    const env = { HELM_FAKE_ENGINE: '1', HELM_TEST_FILES: join(root, 'config', 'build', 'icon.png') }
     await check('Buddy: a fresh Tinihero shows the hero on the home card from the first frame, in Needs you and in Settings', async () => {
       helm = await openHelm('hero', env)
       // Writes down whatever the card's square holds, each time the page changes, from before Helm starts.

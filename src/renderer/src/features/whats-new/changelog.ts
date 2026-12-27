@@ -1,5 +1,5 @@
 /**
- * CHANGELOG.md (repo root, bundled as text) -> releases for the What's new
+ * docs/CHANGELOG.md (bundled as text) -> releases for the What's new
  * page: "## <date> · <title>" headings, "- " bullets with **bold** lead-ins.
  */
 export interface Release {

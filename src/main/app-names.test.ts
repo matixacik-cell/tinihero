@@ -35,7 +35,7 @@ it('Task Manager gets a description for the committed Windows programs, and thei
   const { NtExecutable, NtExecutableResource, Resource } = require('resedit') as typeof import('resedit')
   for (const name of ['helm-dictation.exe', 'helm-dictation-avx2.exe', 'helm-smart.exe']) {
     const file = join(dir, name)
-    copyFileSync(join(root, 'build', 'dictation-win', name), file)
+    copyFileSync(join(root, 'config', 'build', 'dictation-win', name), file)
     const code = (f: string) => {
       const exe = NtExecutable.from(readFileSync(f))
       const parts = exe.getAllSections().filter((s) => s.info.name !== '.rsrc')
@@ -59,7 +59,7 @@ describe('what the packager is told', () => {
     expect(read('config/electron-builder.yml')).not.toMatch(/Helm (Computer|Dictation)/)
   })
   it('a new Windows install gets its own folder and the uninstaller clears both task folders', () => {
-    const nsh = read('build/installer.nsh')
+    const nsh = read('config/build/installer.nsh')
     expect(nsh).toContain('!define APP_FILENAME "Tinihero"')
     expect(nsh).toContain(`!define TASK_FOLDERS "'Tinihero','Helm'"`)
   })

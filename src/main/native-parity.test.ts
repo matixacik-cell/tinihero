@@ -12,7 +12,7 @@ import { helmToolsName } from './native-tools'
 import { findGitBash } from './platform'
 import { scanWorkspace } from './wiki/scanner'
 
-const binary = join(process.cwd(), 'native', 'helm-tools', 'target', 'release', helmToolsName())
+const binary = join(process.cwd(), 'src', 'native', 'helm-tools', 'target', 'release', helmToolsName())
 const built = existsSync(binary)
 
 /** Through a file, never `input`: a large one now and then freezes spawnSync on macOS 27 (docs/HANDOFF-hung-step.md). */

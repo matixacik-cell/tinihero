@@ -24,7 +24,7 @@ if (process.platform !== 'win32' || process.env.GITHUB_ACTIONS !== 'true') {
 }
 const here = dirname(fileURLToPath(import.meta.url))
 const arg = (k) => process.argv.find((a) => a.startsWith(`--${k}=`))?.slice(k.length + 3)
-const tools = resolve(arg('tools') ?? 'native/helm-tools/target/release/helm-tools.exe')
+const tools = resolve(arg('tools') ?? 'src/native/helm-tools/target/release/helm-tools.exe')
 const out = resolve(arg('out') ?? 'windows-computer-check')
 mkdirSync(out, { recursive: true })
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))

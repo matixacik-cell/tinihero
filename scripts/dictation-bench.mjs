@@ -25,7 +25,7 @@ const cases = [
   ...extra.spoken.map((c) => ({ ...c, set: 'spoken' }))
 ]
 const home = mkdtempSync(join(tmpdir(), 'helm-dict-bench-'))
-const exe = join(root, 'build/dictation/Tinihero Dictation.app/Contents/MacOS/tinihero-dictation')
+const exe = join(root, 'config/build/dictation/Tinihero Dictation.app/Contents/MacOS/tinihero-dictation')
 const child = spawn(exe, [], { env: { HOME: home, PATH: process.env.PATH, TMPDIR: process.env.TMPDIR }, stdio: ['pipe', 'pipe', 'ignore'] })
 let buf = ''
 let n = 1

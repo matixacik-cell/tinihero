@@ -10,8 +10,8 @@ const { basename, dirname, join } = require('node:path')
 
 /** The two helper apps whose code identity carries macOS permissions: committed, never signed again. */
 const MAC_HELPERS = [
-        { app: 'Tinihero Computer.app', exe: 'tinihero-computer', pinned: join('build', 'computer', 'cdhash.txt') },
-        { app: 'Tinihero Dictation.app', exe: 'tinihero-dictation', pinned: join('build', 'dictation', 'cdhash.txt') }
+        { app: 'Tinihero Computer.app', exe: 'tinihero-computer', pinned: join('config', 'build', 'computer', 'cdhash.txt') },
+        { app: 'Tinihero Dictation.app', exe: 'tinihero-dictation', pinned: join('config', 'build', 'dictation', 'cdhash.txt') }
       ]
 const KEEP = new Set(MAC_HELPERS.map((h) => h.app))
 const MACH_O = new Set(['cffaedfe', 'cefaedfe', 'cafebabe', 'cafebabf'])

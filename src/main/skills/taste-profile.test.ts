@@ -1,5 +1,5 @@
 /**
- * The taste skill never puts Chrome's profile in the project (Helm's patch, skills/SOURCES.md). One run that did
+ * The taste skill never puts Chrome's profile in the project (Helm's patch, src/skills/SOURCES.md). One run that did
  * left 2,263 files (130 MB) in a shared project; Work together committed them and the share was stuck for 30 hours.
  * These are the three Chrome scripts that took `--profile` as it came, and the words that told the AI to pass one.
  */
@@ -8,7 +8,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 
-const root = path.resolve(__dirname, '../../../skills/taste')
+const root = path.resolve(__dirname, '../../skills/taste')
 const read = (f: string) => fs.readFileSync(path.join(root, f), 'utf8')
 const SCRIPTS: [file: string, name: string][] = [
   ['assets/scenes/_demo/shoot.mjs', 'scenes'],

@@ -1,5 +1,5 @@
 /**
- * The taste skill's page check says how long it takes before it starts (Helm's change, skills/SOURCES.md).
+ * The taste skill's page check says how long it takes before it starts (Helm's change, src/skills/SOURCES.md).
  * It printed nothing for minutes, and a DeepSeek chat ran the same check six times, 22 minutes in all.
  * No browser starts here: a missing page stops the script right after the line.
  */
@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
-const script = join(process.cwd(), 'skills', 'taste', 'scripts', 'consistency.mjs')
+const script = join(process.cwd(), 'src', 'skills', 'taste', 'scripts', 'consistency.mjs')
 const run = (...args: string[]) => spawnSync(process.execPath, [script, join(process.cwd(), 'no-such-folder', 'no-such-page.html'), ...args], { encoding: 'utf8', timeout: 30_000, killSignal: 'SIGKILL', windowsHide: true })
 
 describe("the page check's time budget", () => {
@@ -26,7 +26,7 @@ describe("the page check's time budget", () => {
     expect(run('--widths', '1440').stderr.split('\n')[0]).toContain('checking 1 width. Time budget: up to about 1 minute,')
   })
   it('the skill says: once per round of changes', () => {
-    const skill = readFileSync(join(process.cwd(), 'skills', 'taste', 'SKILL.md'), 'utf8').replace(/\s+/g, ' ')
+    const skill = readFileSync(join(process.cwd(), 'src', 'skills', 'taste', 'SKILL.md'), 'utf8').replace(/\s+/g, ' ')
     expect(skill).toContain('Run the checker once per round of changes, never twice in a row on a page you have not changed')
   })
 })

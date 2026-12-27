@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Writes build/skill-market-snapshot.json: the skill market's list as of now, shipped inside Helm so
+ * Writes config/build/skill-market-snapshot.json: the skill market's list as of now, shipped inside Helm so
  * Extensions > Skills shows it at once on first open (the app refreshes it in the background).
  * Runs in `npm run package`. Small reads only (a tree listing + each SKILL.md per repo), about 2 + one per
  * skill API calls; uses GITHUB_TOKEN or this machine's gh login when there is one (never shipped). If GitHub cannot be read, the old file stays.
@@ -17,7 +17,7 @@ import { rolldown } from 'rolldown'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const arg = (k) => process.argv.find((a) => a.startsWith(`--${k}=`))?.slice(k.length + 3)
-const out = resolve(arg('out') ?? join(root, 'build', 'skill-market-snapshot.json'))
+const out = resolve(arg('out') ?? join(root, 'config', 'build', 'skill-market-snapshot.json'))
 const sourcesFile = arg('sources')
 const strict = process.argv.includes('--strict')
 /** A token keeps a release build off the anonymous 60-an-hour limit (the gh login on this machine, if any). Never shipped. */

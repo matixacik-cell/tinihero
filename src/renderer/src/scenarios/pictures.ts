@@ -3,8 +3,8 @@
  * from the user's attachment, and zoomed in. The attached "screenshot" is drawn on a canvas here,
  * so no file is read; the host hands the viewer these pictures instead of main.
  */
-import icon from '../../../../build/icon.png?inline'
-import darkIcon from '../../../../build/icon-dark.png?inline'
+import icon from '../../../../config/build/icon.png?inline'
+import darkIcon from '../../../../config/build/icon-dark.png?inline'
 import { localFakeBackend } from '../lib/backend'
 import { setGeneratedImageLoader } from '../lib/generated-image'
 import type { HostBridge } from '../state/controller'

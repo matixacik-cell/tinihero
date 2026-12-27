@@ -109,7 +109,7 @@ if (only.includes('claude')) {
 
 // 3. Pi: Helm's bundled copy, Helm's argv, a custom server = the fake OpenAI.
 if (only.includes('pi') && openai) {
-  const cli = join(repo, 'build/pi/dist/bundle/cli.js')
+  const cli = join(repo, 'config/build/pi/dist/bundle/cli.js')
   const args = JSON.parse(readFileSync(join(dump, 'pi-args.json'), 'utf8'))
   const env = { ...baseEnv, PI_CODING_AGENT_DIR: join(dump, 'pi-agent'), HELM_CUSTOM_API_KEY: 'sk-local-fake', HELM_CHAT_ID: 'measure', PI_SKIP_VERSION_CHECK: '1' }
   const piRun = await run(process.execPath, [cli, ...args], {

@@ -1,4 +1,4 @@
-//! Wraps the key of Helm's saved logins on Windows, as native/seal/seal.swift does on the Mac with its Secure Enclave.
+//! Wraps the key of Helm's saved logins on Windows, as src/native/seal/seal.swift does on the Mac with its Secure Enclave.
 //!
 //!   helm-tools seal wrap     stdin: the secret (1...64 bytes)   stdout: the wrapped secret
 //!   helm-tools seal unwrap   stdin: the wrapped secret          stdout: the secret

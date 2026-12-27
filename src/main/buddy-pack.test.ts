@@ -10,7 +10,7 @@ const manifest = { name: ' ZZ-TEST shapes ', default: 'round', box: [1, 1, 8, 8]
 let profile: string
 let dir: string
 const discard = (path: string) => rm(path, { recursive: true })
-const HERO = join(process.cwd(), 'build', 'hero')
+const HERO = join(process.cwd(), 'config', 'build', 'hero')
 const load = async () => (await new BuddyPackFolder(profile, null, discard).load()).own
 const write = (over: object = {}) => writeFileSync(join(dir, 'pack.json'), JSON.stringify({ ...manifest, ...over }))
 

@@ -20,8 +20,8 @@ const shapes = pack({
 })
 
 // The real files, as main reads them.
-const HERO = '../../../../../build/hero/'
-const files = import.meta.glob<string>('../../../../../build/hero/*', { query: '?raw', import: 'default', eager: true })
+const HERO = '../../../../../config/build/hero/'
+const files = import.meta.glob<string>('../../../../../config/build/hero/*', { query: '?raw', import: 'default', eager: true })
 const manifest = JSON.parse(files[HERO + 'pack.json']!)
 const builtIn: BuddyPack = { ...manifest, poses: Object.fromEntries(Object.entries<string>(manifest.poses).map(([pose, name]) => [pose, files[HERO + name]!])) }
 

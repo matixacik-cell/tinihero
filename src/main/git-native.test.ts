@@ -7,7 +7,7 @@ import { beginTurn, changedFiles, endTurn, findRepo, peekTurn, planUndo, refName
 import { helmToolsName } from './native-tools'
 import { parseStatus } from './together/sync'
 
-const binary = join(process.cwd(), 'native', 'helm-tools', 'target', 'release', helmToolsName())
+const binary = join(process.cwd(), 'src', 'native', 'helm-tools', 'target', 'release', helmToolsName())
 const built = existsSync(binary)
 
 function repoAt(dir: string) {

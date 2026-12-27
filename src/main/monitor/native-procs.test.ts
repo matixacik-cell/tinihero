@@ -8,7 +8,7 @@ import { helmToolsName } from '../native-tools'
 import { NativeProcs } from './native-procs'
 import { parseCim, programName, displayCommand, backgroundOf } from './processes'
 
-const binary = join(process.cwd(), 'native', 'helm-tools', 'target', 'release', helmToolsName())
+const binary = join(process.cwd(), 'src', 'native', 'helm-tools', 'target', 'release', helmToolsName())
 
 /** A stand-in for the helper: the test decides what it answers. */
 function fake() {

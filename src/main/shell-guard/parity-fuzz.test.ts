@@ -1,5 +1,5 @@
 /**
- * Random commands through the TypeScript rules and the Rust port (native/helm-tools/src/guard.rs): same decision, same words.
+ * Random commands through the TypeScript rules and the Rust port (src/native/helm-tools/src/guard.rs): same decision, same words.
  * Rust saying "not sure" is allowed (it hands the command to Electron) but counted. GUARD_FUZZ=n runs more.
  */
 import { spawn } from 'node:child_process'
@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest'
 import { judgeShell, type ShellContext } from './rules'
 import { replayRequest, sameVerdict } from './parity'
 
-const exe = process.env.GUARD_PARITY_BIN ?? join(process.cwd(), 'native', 'helm-tools', 'target', 'release', process.platform === 'win32' ? 'helm-tools.exe' : 'helm-tools')
+const exe = process.env.GUARD_PARITY_BIN ?? join(process.cwd(), 'src', 'native', 'helm-tools', 'target', 'release', process.platform === 'win32' ? 'helm-tools.exe' : 'helm-tools')
 const total = Number(process.env.GUARD_FUZZ ?? 4000)
 
 function rng(seed: number): () => number {

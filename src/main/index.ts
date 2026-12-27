@@ -649,7 +649,7 @@ const skillMarket = new SkillMarket({
   takenNames: () => [...STARTER_SKILLS.map((s) => s.name), ...listSkills(skillsDir()).map((s) => s.name), ...listCustomCommands(commandsDir()).map((c) => c.name)],
   onChanged: () => broadcast(SKILL_MARKET_IPC.changed, null),
   // The list shipped inside Helm (built at package time); tests point HELM_SKILL_SNAPSHOT at their own.
-  snapshot: process.env.HELM_SKILL_SNAPSHOT?.trim() || (app.isPackaged ? join(process.resourcesPath, 'skill-market-snapshot.json') : join(app.getAppPath(), 'build', 'skill-market-snapshot.json')),
+  snapshot: process.env.HELM_SKILL_SNAPSHOT?.trim() || (app.isPackaged ? join(process.resourcesPath, 'skill-market-snapshot.json') : join(app.getAppPath(), 'config', 'build', 'skill-market-snapshot.json')),
   log: (line) => console.log(line)
 })
 /** Installed market skills for a new chat. Never throws: a broken skill folder must not stop chats from starting. */
@@ -1018,9 +1018,9 @@ const liveNotes = new Set<Notification>()
 const testSink: { clipboard: string[]; pictures: string[]; revealed: string[]; badges: string[]; opened: string[]; external: string[]; shown: number } = { clipboard: [], pictures: [], revealed: [], badges: [], opened: [], external: [], shown: 0 }
 
 /** The browser tools must be real files outside the asar archive in the packaged app. */
-/** Helm's built-in skills: real files next to the asar when packed, the repo's `skills/` in dev. */
+/** Helm's built-in skills: real files next to the asar when packed, the repo's `src/skills/` in dev. */
 function starterDir(): string {
-  return app.isPackaged ? join(process.resourcesPath, 'skills') : join(app.getAppPath(), 'skills')
+  return app.isPackaged ? join(process.resourcesPath, 'skills') : join(app.getAppPath(), 'src', 'skills')
 }
 
 function unpackedAppPath(): string {
@@ -1866,8 +1866,8 @@ function createWindow(): BrowserWindow {
           titleBarStyle: 'hidden' as const,
           titleBarOverlay: { ...titleBarColors, height: titleBarHeight(settings.appearance.layout) },
           autoHideMenuBar: true,
-          // Dev only: the installed .exe carries build/icon.ico itself.
-          ...(!app.isPackaged ? { icon: join(app.getAppPath(), 'build', 'icon.ico') } : {})
+          // Dev only: the installed .exe carries config/build/icon.ico itself.
+          ...(!app.isPackaged ? { icon: join(app.getAppPath(), 'config', 'build', 'icon.ico') } : {})
         }
       : { titleBarStyle: 'hiddenInset' as const, trafficLightPosition: { x: 18, y: 18 } }),
     webPreferences: {

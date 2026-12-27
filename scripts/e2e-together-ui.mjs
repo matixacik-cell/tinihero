@@ -221,7 +221,7 @@ try {
       { kind: 'user', id: 'u1', text: 'The volcano boss is way too fast, make it slower', intent: 'roblox', at: now },
       { kind: 'roblox-console', id: 'k1', lines: [{ at: now, kind: 'error', text: 'ServerScriptService.Server.Boss:42: attempt to index nil with "Humanoid"' }, { at: now + 1, kind: 'output', text: 'Boss spawned' }] },
       { kind: 'text', id: 'x1', text: 'The boss walks at 14 now. I fixed the Boss:42 error and played again: no errors left.', done: true },
-      { kind: 'roblox-shot', id: 's1', path: join(root, 'build', 'icon.png'), at: now }
+      { kind: 'roblox-shot', id: 's1', path: join(root, 'config', 'build', 'icon.png'), at: now }
     ]
   }
   await page.evaluate((st) => localStorage.setItem('helm.state.v1', JSON.stringify(st)), st)

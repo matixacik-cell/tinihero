@@ -110,7 +110,7 @@ try {
   })
   await app.evaluate((_e, [chat, bounds]) => globalThis.__helmTest.browser.manager.show(chat, bounds), [CHAT, PANEL])
   const toolEnv = { HELM_BROWSER_URL: access.url, HELM_BROWSER_TOKEN: access.token, HELM_BROWSER_CHAT: CHAT, HELM_BROWSER_NODE: access.nodePath }
-  const nativeBin = dev ? join(root, 'native', 'helm-tools', 'target', 'release', 'helm-tools') : join(appDir, 'Contents', 'Resources', 'native', 'tinihero-tools')
+  const nativeBin = dev ? join(root, 'src', 'native', 'helm-tools', 'target', 'release', 'helm-tools') : join(appDir, 'Contents', 'Resources', 'native', 'tinihero-tools')
   const cli = join(access.binDir, 'helm-browser')
 
   const nav = await run(cli, ['navigate', pageUrl], { ...toolEnv, HELM_TOOLS_BIN: '' })

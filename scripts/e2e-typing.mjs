@@ -18,7 +18,7 @@ import { guardRun } from './lib/safe-run.mjs'
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 if (process.platform !== 'darwin') process.exit(0)
 const option = (name) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3)
-const HELPER = option('helper') || join(root, 'build/computer/Tinihero Computer.app/Contents/MacOS/tinihero-computer')
+const HELPER = option('helper') || join(root, 'config/build/computer/Tinihero Computer.app/Contents/MacOS/tinihero-computer')
 const scratch = mkdtempSync(join(tmpdir(), 'helm-e2e-typing-'))
 const env = { ...process.env, HELM_USER_DATA: join(scratch, 'profile') }
 guardRun(env, { scratch })

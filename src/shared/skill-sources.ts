@@ -24,7 +24,7 @@ export const SKILL_SOURCES: readonly SkillSource[] = [
 ]
 
 /**
- * Market folders that ARE one of Helm's built-in skills (skills/SOURCES.md). Browse shows them as
+ * Market folders that ARE one of Helm's built-in skills (src/skills/SOURCES.md). Browse shows them as
  * "Built into Helm" instead of offering a second copy. Key: "owner/repo/folder", value: the built-in's name.
  */
 export const BUILT_IN_UPSTREAMS: Readonly<Record<string, string>> = {

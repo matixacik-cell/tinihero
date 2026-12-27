@@ -64,7 +64,7 @@ say "Codex and Antigravity (Helm's own copies)"
 node "$APP/dots-runner.mjs" install-clis || echo "(one of them did not install; the line above says which)"
 
 say "Pi (inside the runner)"
-[ -f "$APP/build/pi/dist/bundle/cli.js" ] && echo "ok: $APP/build/pi" || { echo "Pi is missing from the runner folder."; exit 1; }
+[ -f "$APP/config/build/pi/dist/bundle/cli.js" ] && echo "ok: $APP/config/build/pi" || { echo "Pi is missing from the runner folder."; exit 1; }
 
 say "Chromium"
 # Outside this user's home (0750): each dot runs its browser as its own user, who must be able to read it.

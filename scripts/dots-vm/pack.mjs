@@ -4,7 +4,7 @@
  *
  *   dots-runner.mjs (+ .map)       npm run build:runner
  *   src/main/<tool>/bin/           the scripts Helm hands the AIs (propose_setup, helm-plan, the guard hook...)
- *   build/pi/                      Helm's own small copy of Pi (scripts/stage-pi.mjs), pure JS
+ *   config/build/pi/               Helm's own small copy of Pi (scripts/stage-pi.mjs), pure JS
  *   helm-dots                      the command (`helm-dots pair`, `helm-dots status`...)
  *   VERSION                        the commit it was built from
  *
@@ -24,7 +24,7 @@ const out = join(root, 'out', 'dots-vm', 'app')
 const run = (cmd, args) => execFileSync(cmd, args, { cwd: root, stdio: 'inherit' })
 
 if (!process.argv.includes('--no-build')) run(process.execPath, [join(root, 'node_modules', 'vite', 'bin', 'vite.js'), 'build', '-c', 'config/vite.runner.config.mts'])
-if (!existsSync(join(root, 'build', 'pi', 'dist', 'bundle', 'cli.js'))) run(process.execPath, ['scripts/stage-pi.mjs'])
+if (!existsSync(join(root, 'config', 'build', 'pi', 'dist', 'bundle', 'cli.js'))) run(process.execPath, ['scripts/stage-pi.mjs'])
 
 rmSync(out, { recursive: true, force: true })
 mkdirSync(out, { recursive: true })
@@ -37,7 +37,7 @@ for (const tool of ['automations', 'plan', 'shell-guard', 'connectors', 'browser
     filter: (src) => !/\.(test\.ts|cmd)$/.test(src)
   })
 }
-cpSync(join(root, 'build', 'pi'), join(out, 'build', 'pi'), { recursive: true })
+cpSync(join(root, 'config', 'build', 'pi'), join(out, 'config', 'build', 'pi'), { recursive: true })
 cpSync(join(root, 'scripts', 'dots-vm', 'setup.sh'), join(out, 'setup.sh'))
 writeFileSync(join(out, 'package.json'), JSON.stringify({ name: 'helm-dots', private: true, type: 'module' }, null, 2))
 writeFileSync(join(out, 'helm-dots'), '#!/bin/sh\n# Tinihero dots on this computer: helm-dots pair | requests | approve <request> | status | clis | install-clis\nexec node "$(dirname "$(readlink -f "$0")")/dots-runner.mjs" "$@"\n')

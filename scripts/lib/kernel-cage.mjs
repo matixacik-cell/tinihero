@@ -34,7 +34,7 @@ export function busyPorts() {
 export function kernelCage({ root, scratch, nodeRunner, piCli, blocked }) {
   if (process.platform !== 'darwin') throw Error('kernel-cage: macOS only')
   scratch = realpathSync(scratch)
-  const readable = ['node_modules', 'build', 'src', 'out', 'skills', 'native', 'package.json', 'scripts/lib/fake-computer.mjs'].map((p) => join(root, p))
+  const readable = ['node_modules', 'config/build', 'src', 'out', 'package.json', 'scripts/lib/fake-computer.mjs'].map((p) => join(root, p))
   const q = JSON.stringify
   const parents = (p) => { const out = []; for (let d = dirname(p); d !== '/'; d = dirname(d)) out.push(d); return out }
   const ports = [...new Set(blocked.map(Number).filter(Boolean))]

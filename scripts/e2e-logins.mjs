@@ -32,7 +32,7 @@ const github = isWin && process.env.GITHUB_ACTIONS === 'true'
 const dev = argv.includes('--dev')
 const exe = dev ? undefined : (arg('exe') ?? join(root, 'dist', ...(isWin ? ['win-unpacked', 'Helm.exe'] : ['mac-arm64', 'Helm.app', 'Contents', 'MacOS', 'Helm'])))
 if (exe && !existsSync(exe)) { console.error(`No app at ${exe}.`); process.exit(2) }
-const tools = dev ? join(root, 'native', 'helm-tools', 'target', 'release', 'helm-tools.exe') : join(dirname(exe), 'resources', 'native', 'tinihero-tools.exe')
+const tools = dev ? join(root, 'src', 'native', 'helm-tools', 'target', 'release', 'helm-tools.exe') : join(dirname(exe), 'resources', 'native', 'tinihero-tools.exe')
 const shots = arg('shots')
 if (shots) mkdirSync(shots, { recursive: true })
 const only = arg('only')?.split(',')
@@ -114,7 +114,7 @@ function softwareKeyTools() {
   const home = userInfo().homedir
   const chain = '1.99.1-x86_64-pc-windows-gnu'
   const target = join(scratch, 'target')
-  const opts = { cwd: join(root, 'native', 'helm-tools'), stdio: 'ignore', timeout: 7 * 60_000,
+  const opts = { cwd: join(root, 'src', 'native', 'helm-tools'), stdio: 'ignore', timeout: 7 * 60_000,
     env: { ...process.env, RUSTUP_HOME: process.env.RUSTUP_HOME ?? join(home, '.rustup'), CARGO_HOME: process.env.CARGO_HOME ?? join(home, '.cargo'), PATH: `C:\\msys64\\mingw64\\bin;${process.env.PATH ?? process.env.Path}` } }
   // A run that took the helper from the cache has no compiler yet.
   execFileSync('rustup', ['toolchain', 'install', chain, '--profile', 'minimal'], opts)

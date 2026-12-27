@@ -1,5 +1,5 @@
 /**
- * The Office skills' Python scripts run on a computer with plain Python (Helm's change, skills/SOURCES.md).
+ * The Office skills' Python scripts run on a computer with plain Python (Helm's change, src/skills/SOURCES.md).
  * They import `defusedxml`, which is not part of Python: without it `comment.py` ends in
  * "ModuleNotFoundError: No module named 'defusedxml'".
  * `python3 -S` leaves out every installed package, so the package is missing here whatever the machine has.
@@ -11,7 +11,7 @@ import { join } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
 const python = ['python3', 'python'].find((p) => spawnSync(p, ['-S', '-c', 'import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)'], { timeout: 20_000, windowsHide: true }).status === 0)
-const skills = join(process.cwd(), 'skills')
+const skills = join(process.cwd(), 'src', 'skills')
 const office = (skill: string) => join(skills, skill, 'scripts', 'office')
 /** -S: no installed packages. -B: no __pycache__ written into the skills folder. */
 const py = (args: string[], cwd?: string) => {

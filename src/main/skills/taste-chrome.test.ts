@@ -1,5 +1,5 @@
 /**
- * The taste skill's Chrome scripts (Helm's patch, skills/SOURCES.md): Chrome's profile never lands in the project
+ * The taste skill's Chrome scripts (Helm's patch, src/skills/SOURCES.md): Chrome's profile never lands in the project
  * folder (600+ files a run would show as edited files in the chat and be shared with a friend), and the page check
  * stops at a crash or a hang instead of waiting out a 10-minute timeout.
  */
@@ -8,7 +8,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 
-const root = path.resolve(__dirname, '../../../skills/taste')
+const root = path.resolve(__dirname, '../../skills/taste')
 const SCRIPTS = ['scripts/consistency.mjs', 'scripts/gate.mjs', 'scripts/shoot.mjs', 'scripts/perf.mjs', 'scripts/effects.mjs', 'scripts/moments.mjs', 'scripts/icons.mjs', 'assets/layout/check.mjs']
 const read = (f: string) => fs.readFileSync(path.join(root, f), 'utf8')
 

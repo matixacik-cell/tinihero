@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Builds the on-device speech helper behind the composer's mic: Tinihero Dictation.app into build/dictation/ with swiftc arm64 (macOS 13+; newer engines behind availability checks), a tiny
+ * Builds the on-device speech helper behind the composer's mic: Tinihero Dictation.app into config/build/dictation/ with swiftc arm64 (macOS 13+; newer engines behind availability checks), a tiny
  * bundle (own bundle id, LSUIElement), ad-hoc signed. The result is COMMITTED: macOS ties the
  * Microphone permission to the code signature, so it must change only when the sources change.
  *
@@ -18,9 +18,9 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..')
 /** The name, id and icon are part of the helper signature. */
 export const HELPERS = {
   helm: {
-    dir: ['build', 'dictation'],
+    dir: ['config', 'build', 'dictation'],
     plist: ['scripts', 'dictation', 'Info.plist'],
-    icon: ['build', 'helpers', 'tinihero.icns'],
+    icon: ['config', 'build', 'helpers', 'tinihero.icns'],
     id: 'com.matixacik.helm.tinihero.dictation',
     app: 'Tinihero Dictation.app',
     exe: 'tinihero-dictation'

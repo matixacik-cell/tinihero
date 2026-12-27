@@ -81,7 +81,7 @@ function build(version) {
 if (!args.includes('--no-build')) {
   console.log('building (electron-vite once, then two packaged copies)…')
   execFileSync('npm', ['run', 'build'], { cwd: root, stdio: 'ignore' })
-  if (!existsSync(join(root, 'build', 'pi'))) execFileSync('node', ['scripts/stage-pi.mjs'], { cwd: root, stdio: 'ignore' })
+  if (!existsSync(join(root, 'config', 'build', 'pi'))) execFileSync('node', ['scripts/stage-pi.mjs'], { cwd: root, stdio: 'ignore' })
 }
 const oldB = existsSync(join(builds, OLD, 'mac-arm64', 'Helm.app')) && args.includes('--no-build') ? { app: join(builds, OLD, 'mac-arm64', 'Helm.app') } : build(OLD)
 const newB = existsSync(join(builds, NEW, `Tinihero-${NEW}-arm64-mac.zip`)) && args.includes('--no-build') ? { zip: join(builds, NEW, `Tinihero-${NEW}-arm64-mac.zip`) } : build(NEW)

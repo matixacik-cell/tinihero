@@ -9,13 +9,13 @@ import { findGitBash } from './platform'
 import { CLI_HELP } from './browser/bin/lib.mjs'
 
 const repo = process.cwd()
-const binary = join(repo, 'native', 'helm-tools', 'target', 'release', helmToolsName())
+const binary = join(repo, 'src', 'native', 'helm-tools', 'target', 'release', helmToolsName())
 const built = existsSync(binary)
 const bin = (area: string, file: string) => join(repo, 'src', 'main', area, 'bin', file)
 
 /** These run everywhere, also where the binary is not built: that is how it fell behind the .mjs unseen. */
 describe('the native browser tool keeps up with the .mjs', () => {
-  const rust = readFileSync(join(repo, 'native', 'helm-tools', 'src', 'browser.rs'), 'utf8')
+  const rust = readFileSync(join(repo, 'src', 'native', 'helm-tools', 'src', 'browser.rs'), 'utf8')
   it('has the same help text', () => {
     expect(/const HELP: &str = r#"([\s\S]*?)"#;/.exec(rust)?.[1]).toBe(`${CLI_HELP}\n`)
   })
@@ -34,7 +34,7 @@ describe('finding the native binary', () => {
   const o = { resourcesPath: '/res', appPath: '/app', env: {}, platform: 'darwin' as const }
   it('the override, then the package, then a local build, then nothing', () => {
     const packaged = join('/res', 'native', 'tinihero-tools')
-    const local = join('/app', 'native', 'helm-tools', 'target', 'release', 'helm-tools')
+    const local = join('/app', 'src', 'native', 'helm-tools', 'target', 'release', 'helm-tools')
     expect(findHelmTools({ ...o, env: { HELM_TOOLS_BIN: '/x' } }, only('/x', packaged))).toBe('/x')
     expect(findHelmTools(o, only(packaged, local))).toBe(packaged)
     expect(findHelmTools(o, only(local))).toBe(local)

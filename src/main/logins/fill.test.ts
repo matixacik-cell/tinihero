@@ -41,7 +41,7 @@ function setup(mode: Mode, address = 'https://login.atlas.example/login', versio
   const actions: string[] = []
   // Only the two stdin fixture modes. No helper service, permissions, UI or device events.
   function fixture(flag: '--login-fixture' | '--compact-fixture', input: object) {
-    const exe = join(__dirname, '../../../build/computer/Tinihero Computer.app/Contents/MacOS/tinihero-computer')
+    const exe = join(__dirname, '../../../config/build/computer/Tinihero Computer.app/Contents/MacOS/tinihero-computer')
     const result = spawnSync(exe, [flag], { input: JSON.stringify(input), encoding: 'utf8', timeout: 3000,
       env: { PATH: '/usr/bin:/bin', HELM_COMPUTER_NO_ACTIVATE: '1', HELM_COMPUTER_NO_WARP: '1' } })
     logs.push(result.stdout, result.stderr)

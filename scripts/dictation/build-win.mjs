@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Builds Windows dictation's helper (src/main/dictation/native-win/main.cpp) into build/dictation-win/, on this Mac:
+ * Builds Windows dictation's helper (src/main/dictation/native-win/main.cpp) into config/build/dictation-win/, on this Mac:
  * Zig cross-compiles whisper.cpp + miniaudio into two static .exe files (no DLLs, no Visual C++ runtime needed).
  * helm-dictation.exe runs on any x64 processor; helm-dictation-avx2.exe is the fast one it hands over to. Both are COMMITTED.
  * Every download is pinned and its checksum checked. The cache stays in .cache/ (gitignored).
@@ -15,7 +15,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..')
-const outDir = join(root, 'build', 'dictation-win')
+const outDir = join(root, 'config', 'build', 'dictation-win')
 const cache = join(root, '.cache', 'dictation-win')
 const source = join(root, 'src', 'main', 'dictation', 'native-win', 'main.cpp')
 

@@ -1,5 +1,5 @@
 /**
- * The real native helper (Tinihero Computer.app, committed in build/computer), Mac only.
+ * The real native helper (Tinihero Computer.app, committed in config/build/computer), Mac only.
  * Nothing here touches an app: the tree walker and the diff run on JSON fixtures
  * (`--compact-fixture` / `--diff-fixture`), and `perms` only reads.
  */
@@ -12,11 +12,11 @@ import { HELPERS, sourceHash } from '../../../scripts/computer/source-hash.mjs'
 
 const ROOT = resolve(__dirname, '..', '..', '..')
 const { app: APP_NAME, exe: EXE_NAME, id: BUNDLE_ID } = HELPERS.helm
-const APP = join(ROOT, 'build', 'computer', APP_NAME)
+const APP = join(ROOT, 'config', 'build', 'computer', APP_NAME)
 const EXE = join(APP, 'Contents', 'MacOS', EXE_NAME)
 const mac = process.platform === 'darwin' && existsSync(EXE)
 
-const TOOLS = join(ROOT, 'native', 'helm-tools', 'target', 'release', process.platform === 'win32' ? 'helm-tools.exe' : 'helm-tools')
+const TOOLS = join(ROOT, 'src', 'native', 'helm-tools', 'target', 'release', process.platform === 'win32' ? 'helm-tools.exe' : 'helm-tools')
 /** The walker's two ports: both must print the same list for the same tree. */
 const WALKERS: [string, string, string[]][] = [...(mac ? [['the Swift helper', EXE, []] as [string, string, string[]]] : []), ...(existsSync(TOOLS) ? [['helm-tools', TOOLS, ['computer']] as [string, string, string[]]] : [])]
 let walker: [string, string[]] = [EXE, []]
@@ -118,17 +118,17 @@ describe('the committed helper app', () => {
     expect(plist).not.toMatch(/\bHelm\b/)
   })
   it('was built from the Swift sources in the repo (else: npm run computer:build)', () => {
-    expect(readFileSync(join(ROOT, 'build', 'computer', 'source.sha256'), 'utf8').trim()).toBe(sourceHash(ROOT))
+    expect(readFileSync(join(ROOT, 'config', 'build', 'computer', 'source.sha256'), 'utf8').trim()).toBe(sourceHash(ROOT))
   })
   it('is its own app: bundle id, no Dock icon, cdhash recorded', () => {
     const plist = readFileSync(join(APP, 'Contents', 'Info.plist'), 'utf8')
     expect(plist).toContain(`<string>${BUNDLE_ID}</string>`)
     expect(plist).toMatch(/<key>LSUIElement<\/key>\s*<true\/>/)
-    expect(readFileSync(join(ROOT, 'build', 'computer', 'cdhash.txt'), 'utf8').trim()).toMatch(/^[0-9a-f]{40}$/)
+    expect(readFileSync(join(ROOT, 'config', 'build', 'computer', 'cdhash.txt'), 'utf8').trim()).toMatch(/^[0-9a-f]{40}$/)
   })
   it.runIf(mac)('is signed with the recorded cdhash, for both Mac chips', () => {
     const info = execFileSync('/bin/sh', ['-c', 'codesign -dvvv "$1" 2>&1', 'sh', APP], { encoding: 'utf8' })
-    expect(/CDHash=([0-9a-f]+)/.exec(info)?.[1]).toBe(readFileSync(join(ROOT, 'build', 'computer', 'cdhash.txt'), 'utf8').trim())
+    expect(/CDHash=([0-9a-f]+)/.exec(info)?.[1]).toBe(readFileSync(join(ROOT, 'config', 'build', 'computer', 'cdhash.txt'), 'utf8').trim())
     expect(info).toContain(`Identifier=${BUNDLE_ID}`)
     expect(execFileSync('lipo', ['-archs', EXE], { encoding: 'utf8' }).trim().split(' ').sort()).toEqual(['arm64', 'x86_64'])
   })

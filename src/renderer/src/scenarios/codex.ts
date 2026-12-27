@@ -2,7 +2,7 @@
  * ChatGPT (Codex) screenshots: a picture Codex made, shown in the chat, and the Fast switch
  * next to the model button (off, on, and with the model menu open). The picture is the app icon, loaded through `setGeneratedImageLoader`.
  */
-import icon from '../../../../build/icon.png?inline'
+import icon from '../../../../config/build/icon.png?inline'
 import { localFakeBackend } from '../lib/backend'
 import { setGeneratedImageLoader } from '../lib/generated-image'
 import type { HostBridge } from '../state/controller'

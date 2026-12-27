@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Are Helm's built-in skills behind upstream? Reads every pin in skills/SOURCES.md and asks GitHub which
+ * Are Helm's built-in skills behind upstream? Reads every pin in src/skills/SOURCES.md and asks GitHub which
  * commits touched that folder since the pinned commit. Prints one line per skill, then the commits it is
  * behind. Run before each release; updating stays by hand (SOURCES.md says how).
  *
@@ -20,7 +20,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const args = process.argv.slice(2)
 const json = args.includes('--json')
 const api = (args.find((a) => a.startsWith('--api='))?.slice(6) || process.env.HELM_GITHUB_API || 'https://api.github.com').replace(/\/+$/, '')
-const sourcesFile = args.find((a) => a.startsWith('--sources='))?.slice(10) || join(root, 'skills', 'SOURCES.md')
+const sourcesFile = args.find((a) => a.startsWith('--sources='))?.slice(10) || join(root, 'src', 'skills', 'SOURCES.md')
 const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'Tinihero-skills-check', ...(process.env.GITHUB_TOKEN ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}) }
 
 /** The pins: `| \`taste/\` | https://github.com/o/r, folder \`skills/x/\` ... | \`<sha>\` | licence |` */
@@ -49,7 +49,7 @@ async function get(path) {
 
 async function main() {
   const pins = parseSources(readFileSync(sourcesFile, 'utf8'))
-  if (pins.length === 0) throw new Error('No pins found in skills/SOURCES.md.')
+  if (pins.length === 0) throw new Error('No pins found in src/skills/SOURCES.md.')
   const dates = new Map()
   const out = []
   for (const p of pins) {
@@ -72,7 +72,7 @@ try {
       for (const c of r.newer) console.log(`          ${c.sha.slice(0, 7)} ${c.date.slice(0, 10)} ${c.message}`)
     }
     const behind = rows.filter((r) => r.behind)
-    console.log(behind.length ? `\n${behind.length} of ${rows.length} built-in skills are behind. Copy the new files, update skills/SOURCES.md, run npm run e2e:starter-skills.` : `\nAll ${rows.length} built-in skills match upstream.`)
+    console.log(behind.length ? `\n${behind.length} of ${rows.length} built-in skills are behind. Copy the new files, update src/skills/SOURCES.md, run npm run e2e:starter-skills.` : `\nAll ${rows.length} built-in skills match upstream.`)
   }
   process.exit(rows.some((r) => r.behind) ? 1 : 0)
 } catch (err) {

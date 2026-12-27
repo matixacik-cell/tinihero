@@ -16,7 +16,7 @@ import { IS_WIN } from '../platform'
 export function starterSkillInfos(dir: string): SkillInfo[] {
   return STARTER_SKILLS.flatMap((s) => {
     const path = join(dir, s.folder, 'SKILL.md')
-    // Copied from upstream (skills/SOURCES.md): its publisher is that repo's owner.
+    // Copied from upstream (src/skills/SOURCES.md): its publisher is that repo's owner.
     const upstream = Object.entries(BUILT_IN_UPSTREAMS).find(([, n]) => n === s.name)?.[0]
     return existsSync(path) ? [{ name: s.name, description: s.description, details: s.details, path, helm: true as const, ...(upstream ? { publisher: upstream.split('/')[0]!, publisherKind: PUBLISHER_KINDS[upstream.split('/')[0]!.toLowerCase()] ?? 'person' } : {}) }] : []
   })

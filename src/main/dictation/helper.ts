@@ -24,12 +24,12 @@ export function dictationCommand(o: { env: NodeJS.ProcessEnv; packaged: boolean;
     return { command: forced, args: [], env: base }
   }
   if (win) {
-    const file = o.packaged ? join(o.resourcesPath, 'dictation', WIN_EXE) : join(o.appPath.replace(/app\.asar(\.unpacked)?$/, ''), 'build', 'dictation-win', WIN_EXE)
+    const file = o.packaged ? join(o.resourcesPath, 'dictation', WIN_EXE) : join(o.appPath.replace(/app\.asar(\.unpacked)?$/, ''), 'config', 'build', 'dictation-win', WIN_EXE)
     return existsSync(file) ? { command: file, args: [], env: base } : null
   }
   if ((o.platform ?? process.platform) !== 'darwin') return null
   const exe = ['Tinihero Dictation.app', 'Contents', 'MacOS', 'tinihero-dictation']
-  const built = join('build', 'dictation')
+  const built = join('config', 'build', 'dictation')
   const file = o.packaged ? join(o.resourcesPath, ...exe) : join(o.appPath.replace(/app\.asar(\.unpacked)?$/, ''), built, ...exe)
   return existsSync(file) ? { command: file, args: [], env: base } : null
 }
@@ -39,7 +39,7 @@ const WIN_EXE = 'helm-dictation.exe'
 /** Windows: the smart pass's model runner (a second process, so it loads only when it is wanted). */
 export function smartCommand(o: { env: NodeJS.ProcessEnv; packaged: boolean; resourcesPath: string; appPath: string; platform?: NodeJS.Platform }): HelperCommand | null {
   if ((o.platform ?? process.platform) !== 'win32') return null
-  const file = o.packaged ? join(o.resourcesPath, 'dictation', 'helm-smart.exe') : join(o.appPath.replace(/app\.asar(\.unpacked)?$/, ''), 'build', 'dictation-win', 'helm-smart.exe')
+  const file = o.packaged ? join(o.resourcesPath, 'dictation', 'helm-smart.exe') : join(o.appPath.replace(/app\.asar(\.unpacked)?$/, ''), 'config', 'build', 'dictation-win', 'helm-smart.exe')
   if (!existsSync(file)) return null
   const env: Record<string, string> = {}
   for (const k of WIN_ENV) if (o.env[k]) env[k] = o.env[k]!

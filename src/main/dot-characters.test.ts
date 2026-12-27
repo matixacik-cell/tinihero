@@ -51,10 +51,10 @@ describe('dot characters', () => {
       readdirSync(d).flatMap((f) => {
         if (f === 'node_modules' || f.startsWith('.')) return []
         const p = join(d, f)
-        // build/hero/pack.json is Helm's built-in hero, the one pack that ships.
-        if (!statSync(p).isDirectory()) return f === 'pack.json' && p !== join(ROOT, 'build/hero/pack.json') ? [p] : []
+        // config/build/hero/pack.json is Helm's built-in hero, the one pack that ships.
+        if (!statSync(p).isDirectory()) return f === 'pack.json' && p !== join(ROOT, 'config/build/hero/pack.json') ? [p] : []
         return f === 'dot-packs' || f === 'DotPacks' ? [p] : walk(p)
       })
-    for (const top of ['src', 'build', 'skills', 'scripts']) expect(walk(join(ROOT, top))).toEqual([])
+    for (const top of ['src', 'config/build', 'scripts']) expect(walk(join(ROOT, top))).toEqual([])
   })
 })

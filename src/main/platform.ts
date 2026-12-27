@@ -198,7 +198,7 @@ export function findGitBash(env: Env = process.env, fs: FsProbe = realFs): strin
 /**
  * Pi, the engine for every API-key brain. Helm ships its own copy (staged by
  * scripts/stage-pi.mjs into resources/pi) and runs it with Electron as Node.
- * Order: packaged resources/pi -> dev build/pi -> dev node_modules -> /opt/homebrew/bin/pi.
+ * Order: packaged resources/pi -> dev config/build/pi -> dev node_modules -> /opt/homebrew/bin/pi.
  */
 export function findPi(opts: { resourcesPath?: string; appPath?: string; env?: Env }, fs: FsProbe = realFs): Launcher | null {
   const env = opts.env ?? process.env
@@ -208,7 +208,7 @@ export function findPi(opts: { resourcesPath?: string; appPath?: string; env?: E
   const cands: string[] = []
   if (opts.resourcesPath) cands.push(join(opts.resourcesPath, 'pi', rel))
   if (opts.appPath) {
-    cands.push(join(opts.appPath, 'build', 'pi', rel))
+    cands.push(join(opts.appPath, 'config', 'build', 'pi', rel))
     cands.push(join(opts.appPath, 'node_modules', '@earendil-works', 'pi-coding-agent', rel))
   }
   for (const c of cands) if (fs.isFile(c)) return { kind: 'node', path: c }

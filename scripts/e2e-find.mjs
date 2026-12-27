@@ -23,7 +23,7 @@ const scratch = mkdtempSync(join(tmpdir(), 'helm-e2e-find-'))
 const env = { ...process.env, HELM_USER_DATA: join(scratch, 'profile') }
 guardRun(env, { scratch })
 env.CFFIXED_USER_HOME = env.HOME
-const HELPER = option('helper') || join(root, 'build/computer/Tinihero Computer.app/Contents/MacOS/tinihero-computer')
+const HELPER = option('helper') || join(root, 'config/build/computer/Tinihero Computer.app/Contents/MacOS/tinihero-computer')
 const children = new Set()
 let failed = 0
 const check = (name, ok, detail) => { console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}${detail === undefined ? '' : `  ${typeof detail === 'string' ? detail : JSON.stringify(detail)}`}`); if (!ok) failed++ }

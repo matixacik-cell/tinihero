@@ -13,7 +13,7 @@ describe('a script that deletes its own temp files is not a delete of every path
   // own temp files, and the old reading took every quoted "/..." in the file as a target ("Delete /g, and 5 more?").
   const chat = '/Users/you/Helm/Chats/sample-site'
   const bundle = '/Applications/Helm.app/Contents/Resources/skills'
-  const skills = join(process.cwd(), 'skills')
+  const skills = join(process.cwd(), 'src', 'skills')
   const readFile = (p: string) => {
     try {
       return p.startsWith(`${bundle}/`) ? readFileSync(join(skills, p.slice(bundle.length)), 'utf8') : null

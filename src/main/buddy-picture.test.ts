@@ -6,8 +6,8 @@ import { afterEach, beforeEach, expect, it } from 'vitest'
 import { normalizeSettings } from '@shared/settings'
 import { BuddyPicture } from './buddy-picture'
 
-const icon = fileURLToPath(new URL('../../build/icon.png', import.meta.url))
-const svg = fileURLToPath(new URL('../../build/icon.svg', import.meta.url))
+const icon = fileURLToPath(new URL('../../config/build/icon.png', import.meta.url))
+const svg = fileURLToPath(new URL('../../config/build/icon.svg', import.meta.url))
 let dir: string
 beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'ZZ-TEST-buddy-')) })
 afterEach(() => rmSync(dir, { recursive: true, force: true }))

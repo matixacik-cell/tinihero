@@ -1,5 +1,5 @@
 /**
- * The skills Helm ships for everyone (files in `skills/`, packed to Resources/skills).
+ * The skills Helm ships for everyone (files in `src/skills/`, packed to Resources/skills).
  * Pure: the main process lists them and tells the AI, the renderer hides a person's
  * own copy. Same names as in the / menu.
  */

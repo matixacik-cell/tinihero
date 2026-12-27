@@ -5,7 +5,7 @@ productName: Tinihero
 copyright: Tinihero
 directories:
   output: dist
-  buildResources: build
+  buildResources: config/build
 files:
   - package.json
   - out/**
@@ -57,7 +57,7 @@ files:
   - "!src/main/*/bin/*.test.*"
   # Never: keys, local data, the staged Pi (it goes in as extraResources below).
   - "!**/.env*"
-  - "!build/pi/**"
+  - "!config/build/pi/**"
   - from: docs
     to: .
     filter: [THIRD_PARTY_NOTICES.md]
@@ -108,40 +108,40 @@ mac:
   # Only this build's node-pty binaries.
   # Logo: `npm run icon` makes these from scripts/logo/tinihero-logo.mjs.
   # icon.icns = the light icon, the fallback for macOS before 26.
-  icon: build/icon.icns
-  # macOS 26+: Assets.car (build/Helm.icon compiled by actool) + CFBundleIconName give
+  icon: config/build/icon.icns
+  # macOS 26+: Assets.car (config/build/Helm.icon compiled by actool) + CFBundleIconName give
   # the closed app light, dark and tinted looks that follow the Mac. The two PNGs are
   # the Dock icon while Helm runs, following Helm's own theme (src/main/dockIcon.ts).
   extraResources:
     # Helm's built-in skills (real files, so the AI can read them). Same on Windows below.
-    - from: skills
+    - from: src/skills
       to: skills
       # A skill's own tests (ui-ux ships scripts/tests/fixtures) never go in an installer.
       filter: ['**/*', '!**/tests/**']
     # The skill market's list as of the build (scripts/skill-market-snapshot.mjs): shown at once on first open.
-    - from: build/hero
+    - from: config/build/hero
       to: hero
-    - from: build/skill-market-snapshot.json
+    - from: config/build/skill-market-snapshot.json
       to: skill-market-snapshot.json
-    - from: build/mac/Assets.car
+    - from: config/build/mac/Assets.car
       to: Assets.car
     - from: .cache/window-reader/helm-read-window
       to: helm-read-window
-    # Wraps the key of the saved logins with the Mac's Secure Enclave (native/seal, src/main/logins/seal.ts).
+    # Wraps the key of the saved logins with the Mac's Secure Enclave (src/native/seal, src/main/logins/seal.ts).
     - from: .cache/seal/helm-seal
       to: helm-seal
     # Computer use's native helper: its OWN app (id in scripts/computer/source-hash.mjs), built
     # by scripts/computer/build.mjs and committed, so its signature (and the Accessibility /
     # Screen Recording permissions macOS ties to it) stays the same across Helm updates.
     # after-pack.cjs checks the packed copy still has the committed cdhash.
-    - from: "build/computer/Tinihero Computer.app"
+    - from: "config/build/computer/Tinihero Computer.app"
       to: "Tinihero Computer.app"
     # Dictation's native helper: own app, committed, so the Microphone permission survives updates.
-    - from: "build/dictation/Tinihero Dictation.app"
+    - from: "config/build/dictation/Tinihero Dictation.app"
       to: "Tinihero Dictation.app"
-    - from: build/icon.png
+    - from: config/build/icon.png
       to: dock/icon-light.png
-    - from: build/icon-dark.png
+    - from: config/build/icon-dark.png
       to: dock/icon-dark.png
   category: public.app-category.developer-tools
   # No Apple certificate and no notarising: electron-builder signs nothing here. after-pack.cjs puts a free
@@ -157,7 +157,7 @@ mac:
 # The DMG installer (when a dmg target is added) and the coming Windows build
 # use the same (light) logo: Windows taskbar icons don't follow dark mode.
 dmg:
-  icon: build/icon.icns
+  icon: config/build/icon.icns
   artifactName: Tinihero-${version}-arm64.${ext}
   # A new install is called Tinihero.app. No path = the app that was just packed.
   contents:
@@ -166,32 +166,32 @@ dmg:
 win:
   # Helm.exe stays: scheduled tasks and taskbar pins point at it, and the installer finds the running old one by it.
   executableName: Helm
-  icon: build/icon.ico
+  icon: config/build/icon.ico
   target:
     - target: nsis
       arch: [x64]
   # Unsigned: Windows SmartScreen shows "More info > Run anyway" once.
   extraResources:
-    - from: skills
+    - from: src/skills
       to: skills
       filter: ['**/*', '!**/tests/**']
-    - from: build/hero
+    - from: config/build/hero
       to: hero
-    - from: build/skill-market-snapshot.json
+    - from: config/build/skill-market-snapshot.json
       to: skill-market-snapshot.json
     # Dictation's helper (scripts/dictation/build-win.mjs). The speech model is never bundled: it downloads on first use.
-    - from: build/dictation-win
+    - from: config/build/dictation-win
       to: dictation
       filter:
         - "*.exe"
 nsis:
-  # One click, per user, no admin: a new install goes to %LOCALAPPDATA%\Programs\Tinihero (build/installer.nsh), an
+  # One click, per user, no admin: a new install goes to %LOCALAPPDATA%\Programs\Tinihero (config/build/installer.nsh), an
   # update into the folder the app is in.
   oneClick: true
   perMachine: false
   artifactName: Tinihero-Setup-${version}.${ext}
-  installerIcon: build/icon.ico
-  uninstallerIcon: build/icon.ico
+  installerIcon: config/build/icon.ico
+  uninstallerIcon: config/build/icon.ico
   shortcutName: Tinihero
   # Uninstall removes Helm's automations from Task Scheduler (never on an update).
-  include: build/installer.nsh
+  include: config/build/installer.nsh

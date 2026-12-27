@@ -1,5 +1,5 @@
 /**
- * electron-builder afterPack hook: copy the staged Pi engine (build/pi, from
+ * electron-builder afterPack hook: copy the staged Pi engine (config/build/pi, from
  * scripts/stage-pi.mjs) into the app's resources folder, node_modules included
  * (extraResources always leaves node_modules out). Mac: Helm.app/Contents/Resources/pi,
  * Windows: resources\pi. Fails the build if Pi is not staged.
@@ -12,7 +12,7 @@ const { describeExe, renameMacProgram } = require('./lib/app-names.cjs')
 const { MAC_HELPERS, sealApp } = require('./lib/mac-seal.cjs')
 
 exports.default = async function afterPack(context) {
-  const src = join(context.packager.projectDir, 'build', 'pi')
+  const src = join(context.packager.projectDir, 'config', 'build', 'pi')
   if (!existsSync(join(src, 'dist', 'bundle', 'cli.js'))) throw new Error('Pi is not staged: run `node scripts/stage-pi.mjs` first.')
   const name = context.packager.appInfo.productFilename
   const resources =
@@ -25,7 +25,7 @@ exports.default = async function afterPack(context) {
 
   // The native tools are optional: without them the shims and the task monitor use the old way.
   const toolsName = context.electronPlatformName === 'win32' ? 'helm-tools.exe' : 'helm-tools'
-  const tools = join(context.packager.projectDir, 'native', 'helm-tools', 'target', 'release', toolsName)
+  const tools = join(context.packager.projectDir, 'src', 'native', 'helm-tools', 'target', 'release', toolsName)
   if (existsSync(tools)) {
     // The name people meet (src/shared/edition.ts TOOLS_NAME). The program does not care what its file is called.
     const toolsDest = join(resources, 'native', toolsName.replace('helm', 'tinihero'))

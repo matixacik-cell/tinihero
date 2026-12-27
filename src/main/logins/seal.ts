@@ -3,10 +3,10 @@ import { randomBytes } from 'node:crypto'
 
 /**
  * Wraps the random key of the saved logins with this Mac's Secure Enclave, through the small
- * native/seal program. Not Electron's safeStorage: macOS pins a keychain item to the exact build
+ * src/native/seal program. Not Electron's safeStorage: macOS pins a keychain item to the exact build
  * that made it (proven on a throwaway keychain, even with one certificate for every build), so each
  * update would ask for the keychain password. The chip's key belongs to the Mac, not to a build.
- * Windows: the PC's security chip and the Windows account together (native/helm-tools/src/seal.rs). Without a chip
+ * Windows: the PC's security chip and the Windows account together (src/native/helm-tools/src/seal.rs). Without a chip
  * nothing is saved.
  */
 export interface Protector {

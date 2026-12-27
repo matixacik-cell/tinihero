@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
-    <img src="assets/logo.svg" width="80" height="80" alt="The Tinihero logo">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.svg">
+    <img src="docs/assets/logo.svg" width="80" height="80" alt="The Tinihero logo">
   </picture>
 </p>
 
@@ -13,15 +13,15 @@
 
 <p align="center">
   <picture>
-    <source media="(max-width: 600px)" srcset="assets/hero-phone.webp">
-    <img src="assets/hero.webp" width="1000" alt="Tinihero was asked to get a guesthouse’s home page ready for winter. The finished page is open in the app.">
+    <source media="(max-width: 600px)" srcset="docs/assets/hero-phone.webp">
+    <img src="docs/assets/hero.webp" width="1000" alt="Tinihero was asked to get a guesthouse’s home page ready for winter. The finished page is open in the app.">
   </picture>
 </p>
 
 <p align="center">
-  <a href="https://github.com/matixacik-cell/tinihero/releases/latest"><img src="assets/download-mac.png" height="46" alt="Download for Mac"></a>
+  <a href="https://github.com/matixacik-cell/tinihero/releases/latest"><img src="docs/assets/download-mac.png" height="46" alt="Download for Mac"></a>
   &nbsp;
-  <a href="https://github.com/matixacik-cell/tinihero/releases/latest"><img src="assets/download-windows.png" height="46" alt="Download for Windows"></a>
+  <a href="https://github.com/matixacik-cell/tinihero/releases/latest"><img src="docs/assets/download-windows.png" height="46" alt="Download for Windows"></a>
 </p>
 
 <p align="center">Take the <code>.dmg</code> file for a Mac with an Apple chip, or the <code>.exe</code> file for 64-bit Windows.<br><a href="#opening-it-the-first-time">Opening it the first time</a></p>
@@ -34,8 +34,8 @@ DeepSeek, Kimi, GLM, MiniMax and Qwen come first in the list. Paste your own key
 
 <p align="center">
   <picture>
-    <source media="(max-width: 600px)" srcset="assets/models-phone.webp">
-    <img src="assets/models.webp" width="1000" alt="The model menu in Tinihero. DeepSeek, Kimi, MiniMax and GLM models are at the top.">
+    <source media="(max-width: 600px)" srcset="docs/assets/models-phone.webp">
+    <img src="docs/assets/models.webp" width="1000" alt="The model menu in Tinihero. DeepSeek, Kimi, MiniMax and GLM models are at the top.">
   </picture>
 </p>
 
@@ -45,8 +45,8 @@ Tinihero opens your apps, clicks and types, and it is fast. On a Mac it has its 
 
 <p align="center">
   <picture>
-    <source media="(max-width: 600px)" srcset="assets/computer-phone.webp">
-    <img src="assets/computer.webp" width="1000" alt="A bookings page. The green pointer named Tinihero has moved a guest to The Loft and typed a note.">
+    <source media="(max-width: 600px)" srcset="docs/assets/computer-phone.webp">
+    <img src="docs/assets/computer.webp" width="1000" alt="A bookings page. The green pointer named Tinihero has moved a guest to The Loft and typed a note.">
   </picture>
 </p>
 
@@ -56,8 +56,8 @@ A Hero is a helper with one job. It remembers what you tell it, works to a sched
 
 <p align="center">
   <picture>
-    <source media="(max-width: 600px)" srcset="assets/heroes-phone.webp">
-    <img src="assets/heroes.webp" width="680" alt="A Hero called Iris answers booking emails. It read the inbox at 8:00 and asks for a yes before it sends a reply.">
+    <source media="(max-width: 600px)" srcset="docs/assets/heroes-phone.webp">
+    <img src="docs/assets/heroes.webp" width="680" alt="A Hero called Iris answers booking emails. It read the inbox at 8:00 and asks for a yes before it sends a reply.">
   </picture>
 </p>
 
@@ -67,8 +67,8 @@ Run a model in Ollama or LM Studio, then give Tinihero its address and name. It 
 
 <p align="center">
   <picture>
-    <source media="(max-width: 600px)" srcset="assets/local-phone.webp">
-    <img src="assets/local.webp" width="1000" alt="The Your server form in Settings, filled in with a local address and the model name qwen3-coder.">
+    <source media="(max-width: 600px)" srcset="docs/assets/local-phone.webp">
+    <img src="docs/assets/local.webp" width="1000" alt="The Your server form in Settings, filled in with a local address and the model name qwen3-coder.">
   </picture>
 </p>
 
@@ -78,8 +78,8 @@ See every line it changed in your files. If you don’t like it, put the files b
 
 <p align="center">
   <picture>
-    <source media="(max-width: 600px)" srcset="assets/undo-phone.webp">
-    <img src="assets/undo.webp" width="1000" alt="The Changes panel with the lines the AI changed in two files, and the button Undo changes.">
+    <source media="(max-width: 600px)" srcset="docs/assets/undo-phone.webp">
+    <img src="docs/assets/undo.webp" width="1000" alt="The Changes panel with the lines the AI changed in two files, and the button Undo changes.">
   </picture>
 </p>
 

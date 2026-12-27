@@ -9,7 +9,7 @@
  *   agent removes itself, so no orphan keeps firing.
  * - Windows: a per-user Task Scheduler task `\Tinihero\<id>` with "Wake the computer to
  *   run this task" and "Run as soon as possible after a scheduled start is missed".
- *   The uninstaller removes the folder (build/installer.nsh).
+ *   The uninstaller removes the folder (config/build/installer.nsh).
  *
  * Generation is pure (unit-tested on any OS); `sync` takes an injected runner.
  */

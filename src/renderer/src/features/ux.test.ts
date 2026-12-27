@@ -3,7 +3,7 @@ import { DEFAULT_SETTINGS, normalizeSettings } from '@shared/settings'
 import { moveNavItem, navLayout } from './nav'
 import { filterCounts, groupCards, setEnabled, skillCards } from './skills/groups'
 import { parseChangelog } from './whats-new/changelog'
-import changelog from '../../../../CHANGELOG.md?raw'
+import changelog from '../../../../docs/CHANGELOG.md?raw'
 import { updateMessage } from '../lib/updates'
 import { heatmapWeeks } from '../components/settings/ProfilePage'
 import { tokenLevel } from '@shared/token-activity'
@@ -85,7 +85,7 @@ describe('Skills page groups', () => {
 })
 
 describe("What's new", () => {
-  it('the bundled CHANGELOG.md parses into dated releases with bullets', () => {
+  it('the bundled docs/CHANGELOG.md parses into dated releases with bullets', () => {
     const r = parseChangelog(changelog)
     expect(r.length).toBeGreaterThan(3)
     expect(r[0]!.date).toMatch(/2026/)

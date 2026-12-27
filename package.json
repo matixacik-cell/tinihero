@@ -9,7 +9,7 @@
     "dev": "electron-vite dev --config config/electron.vite.config.ts",
     "build": "electron-vite build --config config/electron.vite.config.ts && npm run reader:build",
     "test:computer-battery": "node scripts/safe-run.mjs node node_modules/vitest/vitest.mjs run --config config/vitest.config.mts src/main/computer/live/battery.test.ts src/main/computer/live/desktop-battery.test.ts --disableConsoleIntercept",
-    "reader:build": "node native/window-reader/build.mjs && node native/seal/build.mjs",
+    "reader:build": "node src/native/window-reader/build.mjs && node src/native/seal/build.mjs",
     "typecheck": "tsc --noEmit -p config/tsconfig.node.json && tsc --noEmit -p config/tsconfig.web.json && tsc --noEmit -p config/tsconfig.browser.json && tsc --noEmit -p config/tsconfig.runner.json",
     "build:runner": "vite build -c config/vite.runner.config.mts",
     "e2e:hero-computer": "node scripts/safe-run.mjs node scripts/e2e-hero-computer.mjs",

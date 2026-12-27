@@ -1,5 +1,5 @@
 /**
- * Where Helm's native binary is (native/helm-tools). It is optional: without it the tools run
+ * Where Helm's native binary is (src/native/helm-tools). It is optional: without it the tools run
  * their .mjs on Electron-as-Node and the task monitor asks PowerShell or ps. Electron-free.
  */
 import { execFile, spawn, type ChildProcessWithoutNullStreams } from 'node:child_process'
@@ -30,7 +30,7 @@ export function findHelmTools(
   const candidates = [
     (o.env ?? process.env).HELM_TOOLS_BIN,
     o.resourcesPath && join(o.resourcesPath, 'native', packedToolsName(o.platform)),
-    o.appPath && join(o.appPath, 'native', 'helm-tools', 'target', 'release', name)
+    o.appPath && join(o.appPath, 'src', 'native', 'helm-tools', 'target', 'release', name)
   ]
   return candidates.find((c): c is string => !!c && exists(c))
 }

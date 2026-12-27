@@ -3,11 +3,11 @@
  * of it. Run `npm run icon` (this, then scripts/make-icon.cjs).
  *
  * Writes:
- *   build/icon.svg      the app icon (1024 canvas, 824 tile at 100)
- *   build/icon-32.svg   the same mark with a wider gap, for 32 px and 24-48 px rasters
- *   build/icon-16.svg   the same mark with the widest gap, for real 16 px
- *   build/icon-dark*.svg  the same three for the dark look
- *   build/Helm.icon     the Icon Composer document (macOS 26+)
+ *   config/build/icon.svg      the app icon (1024 canvas, 824 tile at 100)
+ *   config/build/icon-32.svg   the same mark with a wider gap, for 32 px and 24-48 px rasters
+ *   config/build/icon-16.svg   the same mark with the widest gap, for real 16 px
+ *   config/build/icon-dark*.svg  the same three for the dark look
+ *   config/build/Helm.icon     the Icon Composer document (macOS 26+)
  *   src/renderer/src/components/ui/helmLogoPaths.ts   path data for <HelmLogo /> in the app
  *
  * The mark: a filled circle cut in three by a T. The T's bar waves like a cape in
@@ -106,17 +106,17 @@ const markSvg = (mark, look) => `<path d="${disc(mark)}" fill="${look.ink}"/>`
 
 for (const [name, look] of Object.entries(LOOKS)) {
   const x = look.suffix, what = name === 'dark' ? 'Tinihero app icon, DARK look' : 'Tinihero app icon'
-  writeFileSync(join(ROOT, 'build', `icon${x}.svg`), svg(`${what}: a disc cut by a T with a waving bar.`, markSvg(APP, look), look))
-  writeFileSync(join(ROOT, 'build', `icon${x}-32.svg`), svg(`${what} for 24-48 px: same mark, wider T.`, markSvg(APP_32, look), look))
-  writeFileSync(join(ROOT, 'build', `icon${x}-16.svg`), svg(`${what} for real 16 px: same mark, widest T.`, markSvg(APP_16, look), look))
+  writeFileSync(join(ROOT, 'config', 'build', `icon${x}.svg`), svg(`${what}: a disc cut by a T with a waving bar.`, markSvg(APP, look), look))
+  writeFileSync(join(ROOT, 'config', 'build', `icon${x}-32.svg`), svg(`${what} for 24-48 px: same mark, wider T.`, markSvg(APP_32, look), look))
+  writeFileSync(join(ROOT, 'config', 'build', `icon${x}-16.svg`), svg(`${what} for real 16 px: same mark, widest T.`, markSvg(APP_16, look), look))
 }
 
 /*
- * build/Helm.icon: an Icon Composer document (macOS 26+) so the CLOSED app's icon
+ * config/build/Helm.icon: an Icon Composer document (macOS 26+) so the CLOSED app's icon
  * follows the Mac's appearance (light, dark, and the system's own tinted/clear
  * looks). The system draws the tile shape; its 1024 canvas IS the tile, so the
  * mark is scaled by 1024/824 to sit on it exactly like on the 824 tile above.
- * scripts/make-icon.cjs compiles it with `xcrun actool` into build/mac/Assets.car.
+ * scripts/make-icon.cjs compiles it with `xcrun actool` into config/build/mac/Assets.car.
  */
 const ICON_SCALE = 1024 / 824
 /** The system's tinted and clear looks are built from the layer's BRIGHTNESS (light = drawn, black = empty), so they get the white mark. */
@@ -130,7 +130,7 @@ const solid = (hex) => {
   const c = [1, 3, 5].map((i) => (parseInt(hex.slice(i, i + 2), 16) / 255).toFixed(5))
   return { solid: `srgb:${c.join(',')},1.00000` }
 }
-const iconDir = join(ROOT, 'build', 'Helm.icon')
+const iconDir = join(ROOT, 'config', 'build', 'Helm.icon')
 rmSync(iconDir, { recursive: true, force: true })
 mkdirSync(join(iconDir, 'Assets'), { recursive: true })
 writeFileSync(join(iconDir, 'Assets', 'mark-light.svg'), iconMark(LOOKS.light, 'light'))
@@ -170,4 +170,4 @@ export const HELM_LOGO =
 export const HELM_LOGO_SMALL =
   '${glyph(56)}'
 `)
-process.stdout.write('logo: build/icon{,-dark}{,-32,-16}.svg, build/Helm.icon, helmLogoPaths.ts\n')
+process.stdout.write('logo: config/build/icon{,-dark}{,-32,-16}.svg, config/build/Helm.icon, helmLogoPaths.ts\n')
